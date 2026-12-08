@@ -1,36 +1,41 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Dibra (دِبرة) website
 
-## Getting Started
+The website of Dibra, a Najdi made-to-measure thobe house. Bilingual (English at `/en`, Arabic at `/ar`, right to left), mobile first, installable.
 
-First, run the development server:
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000/en
+npm run build && npm start
+npm test           # domain unit tests (vitest)
+npm run e2e        # order flow in a browser (Playwright); PW_CHROME=/path/to/chrome if browsers are not installed
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Deployed on Vercel from `main`: every push redeploys.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## How it is built
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Next.js 16 (App Router), React 19, TypeScript, Tailwind v4, next-intl.
+- Copy lives in `messages/en.json` and `messages/ar.json`. It is taken word for word from the approved designs; change it there, not in components.
+- `src/domain` is plain TypeScript with no React: order states, pricing, details, measure renewal. Tested in `src/domain/order/order.test.ts`.
+- `src/data` holds the catalogue behind small repo interfaces (`ModelsRepo`, `FabricsRepo`). The mock adapters in `src/data/mock` can be swapped for a real backend without touching pages.
+- `src/state/orderStore.ts` keeps the order draft, the bag and placed orders in the browser (Zustand, persisted).
+- The order steps show a live 3D thobe (`src/components/order/Thobe3D.tsx`, WebGL) that follows the cut, the details and the cloth.
+- Brand tokens (colours, type) are CSS variables at the top of `src/app/globals.css`.
 
-## Learn More
+## Pages
 
-To learn more about Next.js, take a look at the following resources:
+Home · The cuts (`/thobes`) · The cloth (`/cloth`) · The family book (`/family`) · Order: for whom, measure, phone scan, cut, details, cloth · Bag · Checkout · Received · In the making (`/orders`) · Account · Contact · About · Terms and privacy.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Not real yet (demo only)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Payment: checkout takes no money; "Pay" places a demo order.
+- Measuring AI: the phone-scan page shows the hand-off and QR code; no photos are processed.
+- Sign-in, the family book and the account show demo data.
+- Contact details (phone 054 826 9931, hello@dibra.com, Hittin workshop) are placeholders.
+- Cloth close-up notes: only Pearl Royal comes from the designs; the other nine are drafts.
 
-## Deploy on Vercel
+## Static preview
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+`STATIC_EXPORT=1 BASE_PATH=<prefix> npx next build` writes a static copy to `out/` for design review hosting.

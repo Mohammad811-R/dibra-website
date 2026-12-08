@@ -693,5 +693,11 @@
     "analytics": "Understanding the site",
     "more": "Terms and privacy"
   },
-  "whatsappFab": "Speak to Dibra on WhatsApp"
+  "whatsappFab": "Speak to Dibra on WhatsApp",
+  "install": {
+    "title": "Add Dibra to your home screen",
+    "body": "Keep Dibra on your home screen, to order and follow your thobes in one tap.",
+    "add": "Add to home screen",
+    "later": "Not now"
+  }
 }

@@ -7,6 +7,7 @@ import { IBM_Plex_Sans_Arabic, Jost, Libre_Caslon_Display, Reem_Kufi } from "nex
 import { routing } from "@/i18n/routing";
 import { WhatsAppFab } from "@/components/site/WhatsAppFab";
 import { CookieBanner } from "@/components/site/CookieBanner";
+import { InstallPrompt } from "@/components/site/InstallPrompt";
 import "../globals.css";
 
 const caslon = Libre_Caslon_Display({ weight: "400", subsets: ["latin"], display: "swap", variable: "--font-caslon" });
@@ -18,10 +19,12 @@ export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
 
+export const viewport = { themeColor: "#ECE2CF" };
+
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "meta" });
-  return { title: t("title"), description: t("description") };
+  return { title: t("title"), description: t("description"), manifest: "/manifest.webmanifest", appleWebApp: { capable: true, title: "Dibra", statusBarStyle: "default" } };
 }
 
 export default async function LocaleLayout({ children, params }: { children: ReactNode; params: Promise<{ locale: string }> }) {
@@ -35,6 +38,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
           {children}
           <WhatsAppFab />
           <CookieBanner />
+          <InstallPrompt />
         </NextIntlClientProvider>
       </body>
     </html>
