@@ -603,5 +603,28 @@
     "renew": "Renew his measure",
     "seeThobes": "See his thobes",
     "closing": "One day Faisal will order his own. His measure, and his father’s, will be waiting."
+  },
+  "accountPage": {
+    "metaTitle": "Your account",
+    "initial": "A",
+    "name": "Abdulaziz",
+    "since": "With Dibra since 1445 · 5 commissions",
+    "commissions": "Commissions",
+    "commissionsValue": "5",
+    "family": "The family book",
+    "familyValue": "4 people",
+    "saved": "Saved designs",
+    "savedValue": "2",
+    "addresses": "Addresses",
+    "addressesValue": "Home · Riyadh",
+    "payment": "Payment",
+    "paymentValue": "Apple Pay",
+    "fit": "Alterations and the fit promise",
+    "notifications": "Notifications",
+    "notificationsValue": "WhatsApp",
+    "language": "Language",
+    "terms": "Terms and privacy",
+    "speak": "Speak to Dibra",
+    "signOut": "Sign out"
   }
 }

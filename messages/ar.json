@@ -603,5 +603,28 @@
     "renew": "جدّد مقاسه",
     "seeThobes": "شوف ثيابه",
     "closing": "بيجي يوم يطلب فيه فيصل ثوبه بنفسه، ومقاسه ومقاس أبوه بانتظاره."
+  },
+  "accountPage": {
+    "metaTitle": "حسابي",
+    "initial": "ع",
+    "name": "عبدالعزيز",
+    "since": "مع دِبرة من 1445 · 5 طلبات",
+    "commissions": "طلباتي",
+    "commissionsValue": "5",
+    "family": "سجل العيلة",
+    "familyValue": "4 أشخاص",
+    "saved": "التصاميم المحفوظة",
+    "savedValue": "2",
+    "addresses": "العناوين",
+    "addressesValue": "البيت · الرياض",
+    "payment": "الدفع",
+    "paymentValue": "Apple Pay",
+    "fit": "التعديلات ووعد المقاس",
+    "notifications": "التنبيهات",
+    "notificationsValue": "واتساب",
+    "language": "اللغة",
+    "terms": "الشروط والخصوصية",
+    "speak": "كلّم دِبرة",
+    "signOut": "تسجيل الخروج"
   }
 }

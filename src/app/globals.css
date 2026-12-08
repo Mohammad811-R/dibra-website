@@ -160,3 +160,4 @@ html[dir="rtl"] .c-drawer[open] { animation-name: c-in-rtl; }
 .f-person:hover { border-color: var(--kohl); color: var(--kohl); }
 .f-g3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
 @media (max-width: 980px) { .f-g3 { grid-template-columns: minmax(0, 1fr); } }
+.a-row:hover { background: rgba(248,244,236,.5); }
