@@ -1,3 +1,4 @@
+"use client";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
@@ -5,18 +6,18 @@ import { routes } from "@/lib/routes";
 import { IconChevron } from "@/components/brand/Icons";
 import type { Cut, Locale } from "@/domain/catalog/types";
 
-export function CutCard({ cut, locale }: { cut: Cut; locale: Locale }) {
+export function CutCard({ cut, locale, imageHeight = 270, collar }: { cut: Cut; locale: Locale; imageHeight?: number; collar?: string }) {
   const c = useTranslations("common");
   const other: Locale = locale === "ar" ? "en" : "ar";
   return (
-    <Link className="wcut" href={{ pathname: routes.order, query: { cut: cut.id } }}>
+    <Link className="wcut" href={{ pathname: routes.order, query: collar ? { cut: cut.id, collar } : { cut: cut.id } }}>
       <Image
         src={cut.image.src}
         alt={cut.image.alt[locale]}
         width={800}
         height={540}
         sizes="(max-width: 600px) 100vw, (max-width: 980px) 50vw, 380px"
-        style={{ display: "block", width: "100%", height: 270, objectFit: "cover", objectPosition: cut.image.position ?? "50% 50%" }}
+        style={{ display: "block", width: "100%", height: imageHeight, objectFit: "cover", objectPosition: cut.image.position ?? "50% 50%" }}
       />
       <span style={{ display: "flex", flexDirection: "column", gap: 10, padding: "20px 22px 22px", flex: 1 }}>
         <span style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: 12 }}>

@@ -42,10 +42,22 @@
   "promises": {
     "label": "What you can count on",
     "items": [
-      { "title": "A master tailor checks every measure", "body": "Before any cloth is cut. If something looks unusual, he calls you." },
-      { "title": "Measured by AI, from your phone", "body": "Two photos, about two minutes. Or a tape, a thobe you own, or a tailor at your door." },
-      { "title": "Cloth from Japan, Korea and England", "body": "Chosen by our tailors, for every season." },
-      { "title": "Sewn in Riyadh", "body": "In our own workshop. Follow every step from your phone." }
+      {
+        "title": "A master tailor checks every measure",
+        "body": "Before any cloth is cut. If something looks unusual, he calls you."
+      },
+      {
+        "title": "Measured by AI, from your phone",
+        "body": "Two photos, about two minutes. Or a tape, a thobe you own, or a tailor at your door."
+      },
+      {
+        "title": "Cloth from Japan, Korea and England",
+        "body": "Chosen by our tailors, for every season."
+      },
+      {
+        "title": "Sewn in Riyadh",
+        "body": "In our own workshop. Follow every step from your phone."
+      }
     ]
   },
   "cuts": {
@@ -57,10 +69,22 @@
     "eyebrow": "How it works",
     "title": "Four steps, all from your phone.",
     "steps": [
-      { "title": "Choose who it is for", "body": "You, your father, one of your sons. Each has his own measure, kept under his name." },
-      { "title": "Give your measure", "body": "Scan with your phone in two minutes, copy a thobe that fits, use a tape, or have a tailor come to you." },
-      { "title": "Choose the cut and the cloth", "body": "Six cuts, a library of cloth, and the small details: the collar, the buttons, the cuffs." },
-      { "title": "Follow it in the workshop", "body": "See it measured, cut and sewn, then delivered to your door." }
+      {
+        "title": "Choose who it is for",
+        "body": "You, your father, one of your sons. Each has his own measure, kept under his name."
+      },
+      {
+        "title": "Give your measure",
+        "body": "Scan with your phone in two minutes, copy a thobe that fits, use a tape, or have a tailor come to you."
+      },
+      {
+        "title": "Choose the cut and the cloth",
+        "body": "Six cuts, a library of cloth, and the small details: the collar, the buttons, the cuffs."
+      },
+      {
+        "title": "Follow it in the workshop",
+        "body": "See it measured, cut and sewn, then delivered to your door."
+      }
     ],
     "primary": "Begin your thobe",
     "secondary": "Or have a tailor come to you"
@@ -88,9 +112,27 @@
     "body": "Every thobe your family has had from us, with its cloth, its cut and its measure. Kept for whoever needs it next, and renewed before Eid while the boys are still growing.",
     "cta": "Open the family book",
     "people": [
-      { "initial": "S", "name": "Salman", "relation": "Your father", "note": "Measured at home in Riyadh, Shawwal 1447 · 9 thobes", "badge": "" },
-      { "initial": "F", "name": "Faisal, 11", "relation": "Your son", "note": "6 thobes · his name inside every collar", "badge": "Before Eid" },
-      { "initial": "S", "name": "Saud, 7", "relation": "Your son", "note": "2 thobes", "badge": "" }
+      {
+        "initial": "S",
+        "name": "Salman",
+        "relation": "Your father",
+        "note": "Measured at home in Riyadh, Shawwal 1447 · 9 thobes",
+        "badge": ""
+      },
+      {
+        "initial": "F",
+        "name": "Faisal, 11",
+        "relation": "Your son",
+        "note": "6 thobes · his name inside every collar",
+        "badge": "Before Eid"
+      },
+      {
+        "initial": "S",
+        "name": "Saud, 7",
+        "relation": "Your son",
+        "note": "2 thobes",
+        "badge": ""
+      }
     ]
   },
   "cloth": {
@@ -132,5 +174,23 @@
       "terms": "Terms and privacy"
     },
     "copyright": "© 2026 Dibra · Najd"
+  },
+  "cutsPage": {
+    "eyebrow": "The cuts",
+    "title": "What is it for?",
+    "intro": "Six cuts, each made for a part of a man’s week.",
+    "collarLabel": "Collar",
+    "collars": {
+      "saudi": "Saudi",
+      "qatari": "Qatari",
+      "emirati": "Emirati",
+      "kuwaiti": "Kuwaiti"
+    },
+    "detailsLabel": "The details",
+    "detailsValue": "Round collar · hidden buttons · plain cuffs",
+    "change": "Change",
+    "tailorNote": "Every measure is checked by our master tailor before any cloth is cut. If something looks unusual, he calls you.",
+    "facts": "From SAR 450 · Your measure by AI, from your phone · Sewn in our Riyadh workshop",
+    "cta": "Begin your thobe"
   }
 }

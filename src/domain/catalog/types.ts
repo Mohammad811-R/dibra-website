@@ -23,3 +23,6 @@ export interface ClothSwatch {
   hex: string;
   image: string;
 }
+
+export const COLLAR_TRADITIONS = ["saudi", "qatari", "emirati", "kuwaiti"] as const;
+export type CollarTradition = (typeof COLLAR_TRADITIONS)[number];

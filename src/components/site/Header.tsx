@@ -7,11 +7,14 @@ import { LocaleSwitch } from "./LocaleSwitch";
 
 const iconBtn = { display: "flex", alignItems: "center", justifyContent: "center", width: 44, height: 44, color: "var(--kohl)" } as const;
 
-export function Header() {
+type NavKey = "thobes" | "cloth" | "family";
+
+export function Header({ current }: { current?: NavKey } = {}) {
   const t = useTranslations("nav");
   const c = useTranslations("common");
   const locale = useLocale();
   const other = locale === "ar" ? "en" : "ar";
+  const cur = (k: NavKey) => (current === k ? { "aria-current": "page" as const, style: { textDecoration: "underline", textUnderlineOffset: 6 } } : {});
   return (
     <header style={{ background: "var(--tin)", borderBottom: "1px solid var(--line)" }}>
       <div className="wc" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 24, height: 84 }}>
@@ -19,10 +22,10 @@ export function Header() {
           <Logo locale={locale} />
         </Link>
         <nav className="w-nav" aria-label={c("mainNav")} style={{ display: "flex", alignItems: "center", gap: 34 }}>
-          <Link className="wnav" href={routes.cuts}>{t("thobes")}</Link>
-          <Link className="wnav" href={routes.cloth}>{t("cloth")}</Link>
+          <Link className="wnav" href={routes.cuts} {...cur("thobes")}>{t("thobes")}</Link>
+          <Link className="wnav" href={routes.cloth} {...cur("cloth")}>{t("cloth")}</Link>
           <Link className="wnav" href={{ pathname: routes.home, hash: "how" }}>{t("how")}</Link>
-          <Link className="wnav" href={routes.family}>{t("family")}</Link>
+          <Link className="wnav" href={routes.family} {...cur("family")}>{t("family")}</Link>
           <Link className="wnav" href={{ pathname: routes.home, hash: "door" }}>{t("door")}</Link>
         </nav>
         <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
