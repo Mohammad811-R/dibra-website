@@ -45,6 +45,8 @@ The phone-scan step (`/order/scan`) is real when two server values are set (in V
 
 `POST /api/scan/token` turns the key into a one-scan token; the browser loads Bodygram's Headless SDK, takes the front and side photos, and gets the body measures with that token. Without the two values the page says the scan is not switched on yet and the other ways to measure still work. A free Bodygram account has 5 scans in total. The e2e tests use a stand-in SDK, so they never spend a scan.
 
+To check the keys without spending a scan, open `/api/scan/status?check`: `"keys": "ok"` means Bodygram accepted them (it issues a one-minute token that is thrown away; at most one check a minute). `"refused"` means the organisation id or the key is wrong.
+
 ## Static preview
 
 `STATIC_EXPORT=1 BASE_PATH=<prefix> npx next build` writes a static copy to `out/` for design review hosting. Move `src/app/api` out of the way first: a static copy has no server, so the AI scan routes cannot be exported.
