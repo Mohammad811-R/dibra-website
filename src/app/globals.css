@@ -141,3 +141,16 @@ html[lang="ar"] .wbtn, html[lang="ar"] .wbtn2 { font-size: 15px; }
   .o-g4 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
 }
 .lnk-btn { background: none; border: 0; padding: 0; cursor: pointer; font-family: var(--f-body); font-weight: 500; font-size: 13px; color: var(--kohl); text-decoration: underline; text-underline-offset: 3px; min-height: 44px; }
+
+/* Cloth library (boards 38/39) */
+.c-card:hover { border-color: var(--kohl) !important; }
+.c-card:focus-visible { outline: 2px solid var(--kohl); outline-offset: 3px; }
+.c-drawer { position: fixed; inset-block: 0; inset-inline-start: auto; inset-inline-end: 0; margin: 0; width: min(480px, 100vw); max-width: 100vw; height: 100dvh; max-height: 100dvh; padding: 0; border: 0; border-inline-start: 1px solid var(--line); background: var(--juss); color: var(--kohl); overflow: auto; }
+.c-drawer::backdrop { background: rgba(24, 24, 27, .45); }
+.c-drawer[open] { animation: c-in .28s ease-out; }
+@keyframes c-in { from { transform: translateX(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+html[dir="rtl"] .c-drawer[open] { animation-name: c-in-rtl; }
+@keyframes c-in-rtl { from { transform: translateX(-40px); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .c-drawer[open] { animation: none; } }
+@media (max-width: 980px) { .c-g5 { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; } .c-band { flex-direction: column; align-items: flex-start !important; } }
+@media (max-width: 600px) { .c-g5 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 12px !important; } .c-band { padding: 28px 22px !important; } }

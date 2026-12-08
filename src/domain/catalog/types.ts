@@ -47,4 +47,6 @@ export interface Cloth {
   material: Material;
   dark: boolean;
   image: string;
+  /** Close-up sheet in the cloth library. */
+  sheet: { feel: Localized; weight: Localized; care: Localized; bestFor: CutId[] };
 }

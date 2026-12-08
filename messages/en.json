@@ -566,5 +566,28 @@
     "tailor": "Speak to the tailor",
     "none": "You have no order in the workshop yet.",
     "noneCta": "Begin your thobe"
+  },
+  "clothPage": {
+    "metaTitle": "The cloth",
+    "title": "The cloth",
+    "intro": "From mills in Japan, Korea and England, chosen by our tailors.",
+    "season": "Season",
+    "closeUpLabel": "{name}, close up",
+    "millMark": "Mill mark",
+    "feel": "Feel",
+    "weight": "Weight",
+    "mill": "Mill",
+    "care": "Care",
+    "bestFor": "Best for",
+    "millCountry": {
+      "japan": "Japan",
+      "korea": "Korea",
+      "england": "England"
+    },
+    "bandTitle": "Choose the cut and the cloth",
+    "bandBody": "Six cuts, a library of cloth, and the small details: the collar, the buttons, the cuffs.",
+    "begin": "Begin your thobe",
+    "seeCuts": "See the six cuts",
+    "detailAlt": "{name} cloth, detail {n}"
   }
 }

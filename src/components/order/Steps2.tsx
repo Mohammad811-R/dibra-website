@@ -186,7 +186,7 @@ export function ClothStep({ cloths, swatches }: { cloths: Cloth[]; swatches: Clo
       <h1 className="wh1" style={{ marginTop: 14 }}>{t("title")}</h1>
       <p className="wp" style={{ marginTop: 12 }}>{t("intro")}</p>
       <div style={{ display: "flex", gap: 10, marginTop: 24 }}>
-        <label style={{ flex: 1, display: "flex", alignItems: "center", gap: 10, height: 48, padding: "0 14px", border: "1px solid var(--line)", background: "var(--juss)" }}>
+        <label style={{ flex: 1, minWidth: 0, display: "flex", alignItems: "center", gap: 10, height: 48, padding: "0 14px", border: "1px solid var(--line)", background: "var(--juss)" }}>
           <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="6" /><path d="M16 16 L20.5 20.5" /></svg>
           <span className="sr-only">{t("search")}</span>
           <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("search")} style={{ flex: 1, minWidth: 0, border: 0, background: "transparent", fontFamily: "var(--f-body)", fontSize: 16, outlineOffset: 4 }} />
