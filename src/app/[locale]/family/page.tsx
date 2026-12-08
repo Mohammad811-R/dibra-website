@@ -52,7 +52,7 @@ export default async function FamilyPage({ params }: Props) {
                 <h1 className="wh1">{t("title")}</h1>
                 <p className="wp" style={{ maxWidth: 560 }}>{t("body")}</p>
               </div>
-              <Image src="/img/occ-majlis.jpg" alt={t("imageAlt")} width={585} height={406} priority sizes="(max-width: 980px) 100vw, 480px" style={{ display: "block", width: "100%", height: "auto", aspectRatio: "585 / 406", objectFit: "cover" }} />
+              <Image quality={90} src="/img/occ-majlis-hd.jpg" alt={t("imageAlt")} width={1600} height={1110} priority sizes="(max-width: 980px) 100vw, 480px" style={{ display: "block", width: "100%", height: "auto", aspectRatio: "585 / 406", objectFit: "cover" }} />
             </div>
             <FamilyBook members={FAMILY} selfInitial={SELF_INITIAL[locale as Locale]} />
           </div>

@@ -2,6 +2,8 @@ import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { routes } from "@/lib/routes";
+import { COLLAR_NAME_PHOTO } from "@/lib/photos";
+import { MONOGRAM_PRICE } from "@/domain/order/details";
 import { Mark } from "@/components/brand/Mark";
 import { Merlons } from "@/components/brand/Merlons";
 import { IconNeedle } from "@/components/brand/Icons";
@@ -205,7 +207,7 @@ export function ClothStrip({ swatches, locale }: { swatches: ClothSwatch[]; loca
         <div className="w-g5" style={{ display: "grid", gridTemplateColumns: "repeat(5,minmax(0,1fr))", gap: "28px 22px" }}>
           {swatches.map((s) => (
             <Link key={s.colour} href={{ pathname: routes.cloth, query: { colour: s.colour } }} style={{ ...col, gap: 10, textDecoration: "none", color: "var(--kohl)" }}>
-              <Image src={s.image} alt={t("alt", { name: s.name[locale] })} width={400} height={300} sizes="(max-width: 600px) 50vw, 220px" style={{ display: "block", width: "100%", height: 150, objectFit: "cover", border: "1px solid var(--line)", boxSizing: "border-box" }} />
+              <Image quality={90} src={s.image} alt={t("alt", { name: s.name[locale] })} width={400} height={300} sizes="(max-width: 600px) 50vw, 220px" style={{ display: "block", width: "100%", height: 150, objectFit: "cover", border: "1px solid var(--line)", boxSizing: "border-box" }} />
               <span style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: 8 }}>
                 <span className="t" style={{ fontSize: 16 }}>{s.name[locale]}</span>
                 <span className={other === "ar" ? "f-ar" : "f-en"} lang={other} style={{ fontSize: other === "ar" ? 14.5 : 13.5, color: "var(--muted)" }}>{s.name[other]}</span>
@@ -218,13 +220,33 @@ export function ClothStrip({ swatches, locale }: { swatches: ClothSwatch[]; loca
   );
 }
 
+export function CollarSection() {
+  const t = useTranslations("collar");
+  return (
+    <section id="collar" style={{ background: "var(--juss)", borderTop: "1px solid var(--line)" }}>
+      <div className="wc" style={{ paddingTop: 96, paddingBottom: 96 }}>
+        <div className="w-split" style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr) minmax(0,1fr)", gap: 72, alignItems: "center" }}>
+          <div style={{ ...col, gap: 22 }}>
+            <p className="wl">{t("eyebrow")}</p>
+            <h2 className="wh2">{t("title")}</h2>
+            <p className="wp" style={{ maxWidth: 480 }}>{t("body", { price: String(MONOGRAM_PRICE) })}</p>
+            <p className="wps" style={{ maxWidth: 480, padding: "18px 0", borderTop: "1px solid var(--line)", borderBottom: "1px solid var(--line)" }}>{t("note")}</p>
+            <div><Link className="wbtn" href={routes.order}>{t("cta")}</Link></div>
+          </div>
+          <Image src={COLLAR_NAME_PHOTO.src} alt={t("imageAlt")} width={COLLAR_NAME_PHOTO.width} height={COLLAR_NAME_PHOTO.height} quality={90} sizes="(max-width: 980px) 100vw, 560px" style={{ display: "block", width: "100%", height: "auto", aspectRatio: "4 / 5", objectFit: "cover", objectPosition: "50% 30%" }} />
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export function DoorSection() {
   const t = useTranslations("door");
   return (
     <section id="door" style={{ background: "var(--juss)", borderTop: "1px solid var(--line)" }}>
       <div className="wc">
         <div className="w-split" style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr) minmax(0,1fr)", gap: 72, alignItems: "center" }}>
-          <Image src="/img/photo-tailor2.jpg" alt={t("imageAlt")} width={1000} height={1040} sizes="(max-width: 980px) 100vw, 560px" style={{ display: "block", width: "100%", height: 520, objectFit: "cover" }} />
+          <Image quality={90} src="/img/photo-tailor2-hd.jpg" alt={t("imageAlt")} width={1000} height={1040} sizes="(max-width: 980px) 100vw, 560px" style={{ display: "block", width: "100%", height: 520, objectFit: "cover" }} />
           <div style={{ ...col, gap: 22, padding: "56px 0" }}>
             <p className="wl">{t("eyebrow")}</p>
             <h2 className="wh2">{t("title")}</h2>

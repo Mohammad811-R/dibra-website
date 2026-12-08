@@ -23,7 +23,7 @@ export default async function AboutPage({ params }: Props) {
       <Eyebrow>{t("eyebrow")}</Eyebrow>
       <h1 className="wh1">{t("title")}</h1>
       <p className="wh3" style={{ fontStyle: locale === "ar" ? "normal" : "italic" }}>{t("name")}</p>
-      <Image src="/img/photo-tailor2.jpg" alt={d("imageAlt")} width={1200} height={800} sizes="(max-width: 900px) 100vw, 820px" style={{ width: "100%", height: "auto", aspectRatio: "3 / 2", objectFit: "cover", marginBlock: 12 }} />
+      <Image quality={90} src="/img/photo-tailor2-hd.jpg" alt={d("imageAlt")} width={1200} height={800} sizes="(max-width: 900px) 100vw, 820px" style={{ width: "100%", height: "auto", aspectRatio: "3 / 2", objectFit: "cover", marginBlock: 12 }} />
       <p className="wp">{t("p1")}</p>
       <p className="wp">{t("p2")}</p>
       <p className="wp">{t("p3")}</p>

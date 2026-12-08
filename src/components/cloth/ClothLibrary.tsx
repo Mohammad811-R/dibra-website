@@ -107,7 +107,7 @@ export function ClothLibrary({ cloths, swatches, cuts }: { cloths: Cloth[]; swat
             style={{ display: "flex", flexDirection: "column", padding: 0, border: "1px solid var(--line)", background: "var(--juss)", textAlign: "start", font: "inherit", color: "inherit", cursor: "pointer", opacity: c.available ? 1 : 0.6 }}
           >
             <span style={{ position: "relative", display: "block", width: "100%", height: 200 }}>
-              <Image src={c.image} alt={t("alt", { name: c.name[locale] })} fill sizes="(max-width: 600px) 50vw, (max-width: 980px) 33vw, 260px" style={{ objectFit: "cover" }} />
+              <Image quality={90} src={c.image} alt={t("alt", { name: c.name[locale] })} fill sizes="(max-width: 600px) 50vw, (max-width: 980px) 33vw, 260px" style={{ objectFit: "cover" }} />
               <span aria-hidden="true" style={{ position: "absolute", top: 10, insetInlineEnd: 10, display: "flex", alignItems: "center", justifyContent: "center", width: 36, height: 36, borderRadius: "50%", background: "rgba(248,244,236,.92)", color: "var(--kohl)" }}>
                 <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"><path d="M2.5 12 C6 6 18 6 21.5 12 C18 18 6 18 2.5 12 Z" /><circle cx="12" cy="12" r="2.6" /></svg>
               </span>
@@ -178,12 +178,12 @@ function ClothSheet({ cloth, cuts, onClose }: { cloth: Cloth; cuts: Cut[]; onClo
           </button>
         </div>
         <div style={{ position: "relative", width: "100%", height: 300, overflow: "hidden" }}>
-          <Image src={cloth.image} alt={t("closeUpAlt", { name })} fill sizes="480px" style={{ objectFit: "cover", objectPosition: crop.pos, transform: `scale(${crop.scale})`, transformOrigin: crop.pos, transition: "transform .35s ease" }} />
+          <Image quality={90} src={cloth.image} alt={t("closeUpAlt", { name })} fill sizes="480px" style={{ objectFit: "cover", objectPosition: crop.pos, transform: `scale(${crop.scale})`, transformOrigin: crop.pos, transition: "transform .35s ease" }} />
         </div>
         <div role="group" aria-label={t("closeUp")} style={{ display: "grid", gridTemplateColumns: "repeat(4, minmax(0, 1fr))", gap: 8 }}>
           {crops.map((c, i) => (
             <button key={i} type="button" aria-pressed={view === i} aria-label={p("detailAlt", { name, n: String(i + 1) })} onClick={() => setView(i)} style={{ position: "relative", height: 72, padding: 0, overflow: "hidden", border: view === i ? "1.5px solid var(--kohl)" : "1px solid var(--line)", background: "var(--tin)", cursor: "pointer" }}>
-              <Image src={cloth.image} alt="" fill sizes="110px" style={{ objectFit: "cover", objectPosition: c.pos, transform: `scale(${c.scale})`, transformOrigin: c.pos }} />
+              <Image quality={90} src={cloth.image} alt="" fill sizes="110px" style={{ objectFit: "cover", objectPosition: c.pos, transform: `scale(${c.scale})`, transformOrigin: c.pos }} />
             </button>
           ))}
           <div className="lbl" style={{ display: "flex", alignItems: "center", justifyContent: "center", height: 72, border: "1px solid var(--line)", textAlign: "center" }}>{p("millMark")}</div>

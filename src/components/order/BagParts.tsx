@@ -66,7 +66,7 @@ export function BagView({ cuts, cloths }: { cuts: Cut[]; cloths: Cloth[] }) {
             const L = line(i);
             return (
               <li key={i.id} style={{ display: "flex", gap: 24, padding: "28px 0", borderBottom: "1px solid var(--line)" }}>
-                <Image src={L.cut.image.src} alt={L.cut.image.alt[L.locale]} width={300} height={380} style={{ display: "block", width: 150, height: 190, objectFit: "cover", flex: "none", objectPosition: L.cut.image.position ?? "50% 50%" }} />
+                <Image quality={90} src={L.cut.image.src} alt={L.cut.image.alt[L.locale]} width={300} height={380} style={{ display: "block", width: 150, height: 190, objectFit: "cover", flex: "none", objectPosition: L.cut.image.position ?? "50% 50%" }} />
                 <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: 8, minWidth: 0 }}>
                   <p className="lbl">{L.forLabel}</p>
                   <span className="wh3">{L.title}</span>

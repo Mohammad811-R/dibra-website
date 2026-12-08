@@ -11,7 +11,7 @@ export function CutCard({ cut, locale, imageHeight = 270, collar }: { cut: Cut; 
   const other: Locale = locale === "ar" ? "en" : "ar";
   return (
     <Link className="wcut" href={{ pathname: routes.order, query: collar ? { cut: cut.id, collar } : { cut: cut.id } }}>
-      <Image
+      <Image quality={90}
         src={cut.image.src}
         alt={cut.image.alt[locale]}
         width={800}

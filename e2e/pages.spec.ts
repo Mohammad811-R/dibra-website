@@ -23,7 +23,7 @@ test("Arabic questions page: an answer opens, and search engines get the questio
   await expect(first.getByRole("link", { name: "اختر طريقة المقاس" })).toHaveAttribute("href", "/ar/order/measure");
   const ld = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent()) || "{}");
   expect(ld["@type"]).toBe("FAQPage");
-  expect(ld.mainEntity).toHaveLength(11);
+  expect(ld.mainEntity).toHaveLength(12);
 });
 
 test("Returns, terms and account deletion pages", async ({ page }) => {
@@ -36,4 +36,22 @@ test("Returns, terms and account deletion pages", async ({ page }) => {
   await expect(page.getByRole("link", { name: "Ask by email" })).toHaveAttribute("href", /^mailto:hello@dibra\.com\?subject=/);
   await page.goto("/en/account");
   await expect(page.getByRole("link", { name: "Delete my account" })).toHaveAttribute("href", "/en/account/delete");
+});
+
+test("Home offers the name inside the collar, with its photo and price", async ({ page }) => {
+  await page.goto("/ar");
+  const s = page.locator("#collar");
+  await expect(s.getByRole("heading", { level: 2, name: "اسمك داخل الياقة." })).toBeVisible();
+  await expect(s).toContainText("بـ 25 ريال");
+  await expect(s.getByRole("img")).toBeVisible();
+  await expect(s.getByRole("link", { name: "ابدأ ثوبك" })).toHaveAttribute("href", "/ar/order");
+  // Photos come through the image optimiser at quality 90.
+  const src = await page.locator("#collar img").getAttribute("src");
+  expect(src).toContain("q=90");
+});
+
+test("The details step shows the collar photo beside the name field", async ({ page }) => {
+  await page.goto("/en/order/details");
+  await expect(page.getByRole("img", { name: "The name Faisal embroidered inside a collar" })).toBeVisible();
+  await expect(page.getByLabel("Name inside the collar")).toBeVisible();
 });

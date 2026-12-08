@@ -11,7 +11,7 @@ export default async function MeasurePage({ params }: { params: Promise<{ locale
   return (
     <OrderPage>
       <OrderHeader back={routes.order} n={2} total={4} />
-      <OrderSplit side={<SidePhoto src="/img/photo-tailor2.jpg" alt={t("imageAlt")} />}>
+      <OrderSplit side={<SidePhoto src="/img/photo-tailor2-hd.jpg" alt={t("imageAlt")} />}>
         <MeasureStep />
       </OrderSplit>
       <MeasureBar />

@@ -11,7 +11,7 @@ export default async function ForWhomPage({ params }: { params: Promise<{ locale
   return (
     <OrderPage>
       <OrderHeader back={routes.home} n={1} total={4} />
-      <OrderSplit side={<SidePhoto src="/img/photo-hero.jpg" alt={t("imageAlt")} position="50% 70%" />}>
+      <OrderSplit side={<SidePhoto src="/img/photo-hero-hd.jpg" alt={t("imageAlt")} position="50% 70%" />}>
         <ForWhomStep />
       </OrderSplit>
       <ForWhomBar />

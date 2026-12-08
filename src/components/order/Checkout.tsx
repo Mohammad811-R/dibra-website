@@ -121,7 +121,7 @@ export function CheckoutView({ cuts, cloths }: { cuts: Cut[]; cloths: Cloth[] })
             const L = line(i);
             return (
               <div key={i.id} style={{ display: "flex", gap: 16, alignItems: "center", padding: "14px 0", borderBottom: "1px solid var(--line)" }}>
-                <Image src={L.cut.image.src} alt={L.cut.image.alt[L.locale]} width={112} height={140} style={{ display: "block", width: 56, height: 70, objectFit: "cover", flex: "none", objectPosition: L.cut.image.position ?? "50% 50%" }} />
+                <Image quality={90} src={L.cut.image.src} alt={L.cut.image.alt[L.locale]} width={112} height={140} style={{ display: "block", width: 56, height: 70, objectFit: "cover", flex: "none", objectPosition: L.cut.image.position ?? "50% 50%" }} />
                 <span style={{ flex: 1, display: "flex", flexDirection: "column", gap: 2, minWidth: 0 }}>
                   <span className="lbl">{L.forLabel}</span>
                   <span className="t" style={{ fontSize: 15.5 }}>{L.title}</span>

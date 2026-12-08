@@ -47,6 +47,14 @@ The phone-scan step (`/order/scan`) is real when two server values are set (in V
 
 To check the keys without spending a scan, open `/api/scan/status?check`: `"keys": "ok"` means Bodygram accepted them (it issues a one-minute token that is thrown away; at most one check a minute). `"refused"` means the organisation id or the key is wrong.
 
+## Photos
+
+The design's photos were small (260 to 600 px wide) and looked soft once stretched on the site. The `*-hd.jpg` files in `public/img` are 4x AI upscales of those same photos (Real-ESRGAN x4plus, nothing added or removed), saved at 1040 to 1840 px. The cloth close-ups are only enlarged 2x with a light sharpen: the AI upscaler wiped out their weave. `next/image` serves every photo at quality 90 (allowed in `next.config.ts`), AVIF first.
+
+Give a changed photo a new file name: the image optimiser caches by address.
+
+The «name inside the collar» photos (`collar-faisal.jpg`, and `collar-faisal-detail.jpg` cropped on the name for the details step) are set in `src/lib/photos.ts`.
+
 ## Static preview
 
 `STATIC_EXPORT=1 BASE_PATH=<prefix> npx next build` writes a static copy to `out/` for design review hosting. Move `src/app/api` out of the way first: a static copy has no server, so the AI scan routes cannot be exported.

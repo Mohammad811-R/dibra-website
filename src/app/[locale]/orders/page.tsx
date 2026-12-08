@@ -17,7 +17,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
       <OrderHydrator />
       <AnnouncementBar />
       <Header />
-      <OrderSplit side={<SidePhoto src="/img/photo-tailor2.jpg" alt={t("imageAlt")} />}>
+      <OrderSplit side={<SidePhoto src="/img/photo-tailor2-hd.jpg" alt={t("imageAlt")} />}>
         <MakingView cloths={cloths} />
       </OrderSplit>
       <Footer cuts={cuts} />

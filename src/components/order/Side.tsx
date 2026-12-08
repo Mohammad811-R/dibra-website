@@ -11,7 +11,7 @@ import Thobe3D from "./Thobe3D";
 export function SidePhoto({ src, alt, position = "50% 50%" }: { src: string; alt: string; position?: string }) {
   return (
     <div style={{ position: "relative" }}>
-      <Image src={src} alt={alt} width={900} height={1120} priority sizes="(max-width: 980px) 100vw, 460px" style={{ display: "block", width: "100%", height: 560, objectFit: "cover", objectPosition: position }} />
+      <Image quality={90} src={src} alt={alt} width={900} height={1120} priority sizes="(max-width: 980px) 100vw, 460px" style={{ display: "block", width: "100%", height: 560, objectFit: "cover", objectPosition: position }} />
       <div style={{ position: "absolute", insetInline: 0, bottom: -1 }}>
         <Merlons id="side" color="var(--tin)" />
       </div>

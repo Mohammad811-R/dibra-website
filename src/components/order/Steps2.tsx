@@ -1,5 +1,6 @@
 "use client";
 import Image from "next/image";
+import { COLLAR_NAME_DETAIL } from "@/lib/photos";
 import { useMemo, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link, useRouter } from "@/i18n/navigation";
@@ -46,7 +47,7 @@ export function CutStep({ cuts }: { cuts: Cut[] }) {
           const on = cut === x.id;
           return (
             <button key={x.id} type="button" className="o-cut" aria-pressed={on} onClick={() => set({ cut: x.id })} style={{ position: "relative", border: on ? "1.5px solid var(--kohl)" : "1px solid var(--line)" }}>
-              <Image src={x.image.src} alt={x.image.alt[locale]} width={640} height={360} sizes="(max-width: 600px) 100vw, 340px" style={{ display: "block", width: "100%", height: 180, objectFit: "cover", objectPosition: x.image.position ?? "50% 50%" }} />
+              <Image quality={90} src={x.image.src} alt={x.image.alt[locale]} width={640} height={360} sizes="(max-width: 600px) 100vw, 340px" style={{ display: "block", width: "100%", height: 180, objectFit: "cover", objectPosition: x.image.position ?? "50% 50%" }} />
               {on ? <Check /> : null}
               <span style={{ display: "flex", flexDirection: "column", gap: 8, padding: "18px 20px", flex: 1, boxSizing: "border-box" }}>
                 <span style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: 12 }}>
@@ -130,11 +131,16 @@ export function DetailsStep() {
           );
         })}
         <div style={{ gridColumn: "1 / -1", display: "flex", flexDirection: "column", gap: 10, padding: "20px 0", borderTop: "1px solid var(--line)", borderBottom: "1px solid var(--line)" }}>
-          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12 }}>
-            <p className="lbl" style={{ color: "var(--kohl)" }}>{t("monogramTitle")}</p>
-            <span className="s" style={{ fontSize: 13.5 }}>{t("monogramPrice")}</span>
+          <div style={{ display: "flex", gap: 18, alignItems: "flex-start" }}>
+            <Image src={COLLAR_NAME_DETAIL.src} alt={t("monogramImageAlt")} width={COLLAR_NAME_DETAIL.width} height={COLLAR_NAME_DETAIL.height} quality={90} sizes="120px" style={{ display: "block", width: 120, height: 120, objectFit: "cover", flex: "none", border: "1px solid var(--line)", boxSizing: "border-box" }} />
+            <div style={{ display: "flex", flexDirection: "column", gap: 8, flex: 1, minWidth: 0 }}>
+              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12 }}>
+                <p className="lbl" style={{ color: "var(--kohl)" }}>{t("monogramTitle")}</p>
+                <span className="s" style={{ fontSize: 13.5 }}>{t("monogramPrice")}</span>
+              </div>
+              <p className="wps">{t("monogramBody")}</p>
+            </div>
           </div>
-          <p className="wps">{t("monogramBody")}</p>
           <label className="lbl" htmlFor="mono" style={{ marginTop: 6 }}>{t("monogramLabel")}</label>
           <input
             className="fld f-ar-head"
@@ -208,7 +214,7 @@ export function ClothStep({ cloths, swatches }: { cloths: Cloth[]; swatches: Clo
           const on = cloth === c.id;
           return (
             <div key={c.id} style={{ position: "relative", display: "flex", flexDirection: "column", border: on ? "1.5px solid var(--kohl)" : "1px solid var(--line)", background: "var(--juss)", opacity: c.available ? 1 : 0.6 }}>
-              <Image src={c.image} alt={t("alt", { name: c.name[locale] })} width={400} height={280} sizes="(max-width: 600px) 50vw, 220px" style={{ display: "block", width: "100%", height: 140, objectFit: "cover" }} />
+              <Image quality={90} src={c.image} alt={t("alt", { name: c.name[locale] })} width={400} height={280} sizes="(max-width: 600px) 50vw, 220px" style={{ display: "block", width: "100%", height: 140, objectFit: "cover" }} />
               <a
                 href="#t3d"
                 aria-label={t("seeCloser", { name: c.name[locale] })}

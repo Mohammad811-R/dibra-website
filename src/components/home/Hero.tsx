@@ -41,8 +41,8 @@ export function Hero() {
             <p className="wps" style={{ paddingTop: 4 }}>{t("facts")}</p>
           </div>
           <div style={{ position: "relative" }}>
-            <Image
-              src="/img/photo-hero.jpg"
+            <Image quality={90}
+              src="/img/photo-hero-hd.jpg"
               alt={t("imageAlt")}
               width={1200}
               height={1280}

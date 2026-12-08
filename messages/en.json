@@ -142,6 +142,14 @@
     "link": "See all the cloth",
     "alt": "{name} cloth"
   },
+  "collar": {
+    "eyebrow": "Made yours",
+    "title": "Your name, inside the collar.",
+    "body": "We embroider your name in Arabic inside the collar, where only you will see it. Write it when you choose your details, for SAR {price}.",
+    "note": "For your father and your sons too: each thobe carries its own name.",
+    "cta": "Begin your thobe",
+    "imageAlt": "The name Faisal embroidered in Arabic inside the collar of a white thobe"
+  },
   "door": {
     "eyebrow": "At your door",
     "title": "A tailor can come to you.",
@@ -381,6 +389,7 @@
       "monogramBody": "His name, embroidered in Arabic thread where only he will see it.",
       "monogramLabel": "Name inside the collar",
       "monogramPlaceholder": "عبدالعزيز",
+      "monogramImageAlt": "The name Faisal embroidered inside a collar",
       "continue": "Continue to the cloth"
     },
     "cloth": {
@@ -773,6 +782,12 @@
         "a": "From SAR 450, depending on the cut. Some cloths add to the price, and his name inside the collar is SAR 25. A boy’s thobe is 30% less. Prices include VAT.",
         "link": "cuts",
         "linkText": "See the cuts"
+      },
+      {
+        "q": "Can you put my name on the thobe?",
+        "a": "Yes. We embroider your name in Arabic inside the collar, where only you will see it, for SAR 25. Write it at the details step when you order.",
+        "link": "order",
+        "linkText": "Begin your thobe"
       },
       {
         "q": "When will it reach me?",

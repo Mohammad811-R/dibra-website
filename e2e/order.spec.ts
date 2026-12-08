@@ -21,7 +21,7 @@ test("English: order a thobe from the cut to the making page", async ({ page }) 
   await page.getByLabel(/mobile/i).fill("5 1234 5678");
   await page.getByRole("button", { name: /^Pay SAR/ }).click();
   await expect(page).toHaveURL(/\/en\/order\/received/);
-  await expect(page.getByText("Received, with thanks.")).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Received, with thanks." })).toBeVisible();
 });
 
 test("Arabic: the cloth library opens a close-up and starts an order with that cloth", async ({ page }) => {

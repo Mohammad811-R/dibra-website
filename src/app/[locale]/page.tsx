@@ -6,7 +6,7 @@ import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { Hero } from "@/components/home/Hero";
 import { Promises } from "@/components/home/Promises";
-import { ClothStrip, Closing, CutsSection, DoorSection, FamilyBand, HowItWorks, ScanSection } from "@/components/home/Sections";
+import { ClothStrip, Closing, CollarSection, CutsSection, DoorSection, FamilyBand, HowItWorks, ScanSection } from "@/components/home/Sections";
 
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -25,6 +25,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         <ScanSection />
         <FamilyBand />
         <ClothStrip swatches={swatches} locale={l} />
+        <CollarSection />
         <DoorSection />
         <Closing />
       </main>
