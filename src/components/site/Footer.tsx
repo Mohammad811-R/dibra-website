@@ -40,6 +40,7 @@ export function Footer({ cuts }: { cuts: Cut[] }) {
             <p className="wl" style={head}>{t("house")}</p>
             <Link href={routes.contact}>{t("houseLinks.whatsapp")}</Link>
             <Link href={routes.tailorVisit}>{t("houseLinks.door")}</Link>
+            <Link href={routes.about}>{t("houseLinks.about")}</Link>
             <Link href={routes.privacy}>{t("houseLinks.terms")}</Link>
           </div>
         </div>

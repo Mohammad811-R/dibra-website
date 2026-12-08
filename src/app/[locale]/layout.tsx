@@ -5,6 +5,8 @@ import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { IBM_Plex_Sans_Arabic, Jost, Libre_Caslon_Display, Reem_Kufi } from "next/font/google";
 import { routing } from "@/i18n/routing";
+import { WhatsAppFab } from "@/components/site/WhatsAppFab";
+import { CookieBanner } from "@/components/site/CookieBanner";
 import "../globals.css";
 
 const caslon = Libre_Caslon_Display({ weight: "400", subsets: ["latin"], display: "swap", variable: "--font-caslon" });
@@ -29,7 +31,11 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   return (
     <html lang={locale} dir={locale === "ar" ? "rtl" : "ltr"} className={`${caslon.variable} ${jost.variable} ${reem.variable} ${plexAr.variable}`}>
       <body>
-        <NextIntlClientProvider>{children}</NextIntlClientProvider>
+        <NextIntlClientProvider>
+          {children}
+          <WhatsAppFab />
+          <CookieBanner />
+        </NextIntlClientProvider>
       </body>
     </html>
   );

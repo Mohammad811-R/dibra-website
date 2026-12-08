@@ -161,3 +161,11 @@ html[dir="rtl"] .c-drawer[open] { animation-name: c-in-rtl; }
 .f-g3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
 @media (max-width: 980px) { .f-g3 { grid-template-columns: minmax(0, 1fr); } }
 .a-row:hover { background: rgba(248,244,236,.5); }
+
+/* WhatsApp button and cookie banner */
+.wa-fab { position: fixed; inset-block-end: 22px; inset-inline-end: 22px; z-index: 40; display: flex; align-items: center; justify-content: center; width: 56px; height: 56px; border-radius: 50%; background: var(--kohl); color: var(--juss); box-shadow: 0 6px 18px rgba(24,24,27,.25); }
+.wa-fab:hover { color: var(--juss); background: var(--kohl-hover); }
+.ck { position: fixed; inset-inline: 16px; inset-block-end: 16px; z-index: 50; display: flex; gap: 24px; align-items: flex-end; max-width: 1040px; margin-inline: auto; padding: 22px 24px; background: var(--juss); border: 1px solid var(--line); box-shadow: 0 10px 30px rgba(24,24,27,.18); }
+.ck-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+.ck-btns .wbtn, .ck-btns .wbtn2 { height: 46px; padding: 0 18px; }
+@media (max-width: 760px) { .ck { flex-direction: column; align-items: stretch; } .ck-btns > * { flex: 1 1 auto; } }

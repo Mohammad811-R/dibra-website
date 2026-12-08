@@ -171,7 +171,8 @@
     "houseLinks": {
       "whatsapp": "Speak to Dibra on WhatsApp",
       "door": "A tailor at your door",
-      "terms": "Terms and privacy"
+      "terms": "Terms and privacy",
+      "about": "About Dibra"
     },
     "copyright": "© 2026 Dibra · Najd"
   },
@@ -626,5 +627,71 @@
     "terms": "Terms and privacy",
     "speak": "Speak to Dibra",
     "signOut": "Sign out"
-  }
+  },
+  "contactPage": {
+    "metaTitle": "Speak to Dibra",
+    "eyebrow": "Speak to Dibra",
+    "title": "We are a message away.",
+    "body": "Ask about a cut, a cloth or a measure. A tailor answers, in Arabic or English.",
+    "whatsapp": "WhatsApp",
+    "whatsappCta": "Message us on WhatsApp",
+    "phone": "Phone",
+    "email": "Email",
+    "workshop": "The workshop",
+    "workshopValue": "Hittin, Riyadh",
+    "hours": "Hours",
+    "hoursValue": "Saturday to Thursday, 10 am to 10 pm",
+    "note": "Demo details for this preview."
+  },
+  "aboutPage": {
+    "metaTitle": "About Dibra",
+    "eyebrow": "About Dibra",
+    "title": "The one his family turns to.",
+    "name": "dibra (Najdi): a man who handles things well. The one his family turns to.",
+    "p1": "In Najd, the dibra is the man who looks after everyone: his father, his sons, the house. Dibra is a tailoring house made for him.",
+    "p2": "We cut each thobe to his measure, and we keep that measure in the family book, so the next thobe, and his son’s, begins where the last one ended.",
+    "p3": "Every measure is checked by our master tailor before any cloth is cut. Every thobe is sewn in our Riyadh workshop.",
+    "cta": "Begin your thobe"
+  },
+  "privacyPage": {
+    "metaTitle": "Terms and privacy",
+    "title": "Terms and privacy",
+    "updated": "Last updated 8 December 2026",
+    "sections": [
+      {
+        "h": "What we keep",
+        "p": "Your name, your mobile number, your address, and the measures of the people you order for. We keep them to make and deliver your thobes."
+      },
+      {
+        "h": "Photos for your measure",
+        "p": "If you measure with your phone, the two photos are used only to take your measure, and are deleted once our master tailor has checked it."
+      },
+      {
+        "h": "Who sees it",
+        "p": "Our tailors, and the courier who brings your order. We never sell your details."
+      },
+      {
+        "h": "Cookies",
+        "p": "Essential cookies keep your bag and your language. With your consent, we also use cookies to understand how the site is used."
+      },
+      {
+        "h": "Your choices",
+        "p": "You can ask us to show, correct or delete what we keep, at any time, on WhatsApp or by email."
+      }
+    ],
+    "note": "A short draft for this preview. The final text comes from the client."
+  },
+  "cookies": {
+    "title": "Cookies",
+    "body": "We use essential cookies to keep your bag and your language. May we also use cookies to understand how the site is used?",
+    "reject": "Reject non-essential",
+    "customise": "Customise",
+    "accept": "Accept all",
+    "save": "Save my choice",
+    "essential": "Essential",
+    "essentialNote": "Always on",
+    "analytics": "Understanding the site",
+    "more": "Terms and privacy"
+  },
+  "whatsappFab": "Speak to Dibra on WhatsApp"
 }
