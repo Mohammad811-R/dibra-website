@@ -7,7 +7,7 @@ const withNextIntl = createNextIntlPlugin();
 const isExport = process.env.STATIC_EXPORT === "1";
 
 const nextConfig: NextConfig = {
-  ...(isExport ? { output: "export", trailingSlash: true } : {}),
+  ...(isExport ? { output: "export", trailingSlash: true, basePath: process.env.BASE_PATH || "" } : {}),
   images: { unoptimized: isExport },
   turbopack: {
     rules: {
