@@ -60,7 +60,7 @@ export default async function AccountPage({ params }: Props) {
                 <Row href={routes.details} label={t("saved")} value={t("savedValue")} />
                 <Row href={routes.checkout} label={t("addresses")} value={t("addressesValue")} />
                 <Row href={routes.checkout} label={t("payment")} value={<span dir="ltr">{t("paymentValue")}</span>} />
-                <Row href={routes.contact} label={t("fit")} />
+                <Row href={routes.returns} label={t("fit")} />
                 <Row href={routes.contact} label={t("notifications")} value={t("notificationsValue")} />
                 <div style={{ ...rowStyle }}>
                   <span className="t" style={{ fontWeight: 400, fontSize: 16 }}>{t("language")}</span>
@@ -69,7 +69,10 @@ export default async function AccountPage({ params }: Props) {
                     <LocaleSwitch to="ar" style={seg(locale === "ar")}>العربية</LocaleSwitch>
                   </span>
                 </div>
-                <Row href={routes.privacy} label={t("terms")} />
+                <Row href={routes.faq} label={t("faq")} />
+                <Row href={routes.terms} label={t("terms")} />
+                <Row href={routes.privacy} label={t("privacy")} />
+                <Row href={routes.deleteAccount} label={t("deleteAccount")} />
               </div>
               <Link className="wbtn2" href={routes.contact} style={{ marginTop: 28, width: "100%" }}><IconPhone size={20} />{t("speak")}</Link>
               <Link className="wlink" href={routes.home} style={{ alignSelf: "center", marginTop: 22 }}>{t("signOut")}</Link>

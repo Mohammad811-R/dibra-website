@@ -171,8 +171,11 @@
     "houseLinks": {
       "whatsapp": "Speak to Dibra on WhatsApp",
       "door": "A tailor at your door",
-      "terms": "Terms and privacy",
-      "about": "About Dibra"
+      "terms": "Terms",
+      "about": "About Dibra",
+      "faq": "Questions",
+      "returns": "Returns and alterations",
+      "privacy": "Privacy"
     },
     "copyright": "© 2026 Dibra · Najd"
   },
@@ -429,11 +432,55 @@
       "intro": "Two photographs, about two minutes. Our AI reads your measure from them.",
       "qrLabel": "QR code to continue on your phone",
       "computer": "On a computer? Continue on your phone.",
-      "computerBody": "Point your phone’s camera at this code. The scan opens on your phone, and your measure comes back here.",
+      "computerBody": "Point your phone’s camera at the code. The scan opens on your phone, and you finish your order there.",
       "sendLink": "Send the link to my phone instead",
       "before": "Before you begin",
       "waiting": "Waiting for your two photos",
-      "continue": "Continue"
+      "continue": "Continue",
+      "statsTitle": "Before the photos",
+      "stat": {
+        "heightCm": "Height",
+        "weightKg": "Weight",
+        "age": "Age"
+      },
+      "unit": {
+        "heightCm": "cm",
+        "weightKg": "kg",
+        "age": "years"
+      },
+      "statsNote": "The AI reads your measure from these and the two photos. Write them as they are today.",
+      "startScan": "Begin the scan",
+      "phase": {
+        "idle": "Begin the scan",
+        "starting": "Opening the camera…",
+        "scanning": "Scanning…",
+        "reading": "Reading your measure…"
+      },
+      "consent": "When you begin, the two photos go to Bodygram, our measuring partner, only to read your measure.",
+      "problem": {
+        "invalid": "Write a height from 100 to 230 cm, a weight from 20 to 200 kg, and an age from 5 to 90.",
+        "notReady": "The AI scan isn’t switched on yet. For now, choose another way to measure.",
+        "network": "We couldn’t reach the scan. Check your connection and try again.",
+        "cancelled": "The scan stopped before it finished. If your phone asks for the camera, allow it, then try again.",
+        "failed": "We couldn’t read your measure from the photos. Stand in good light in front of a plain wall, and try again."
+      },
+      "otherWay": "Choose another way",
+      "doneTitle": "Your measure is ready.",
+      "doneBody": "These are your body’s measures. Our master tailor turns them into your thobe’s measure, and checks them before any cloth is cut.",
+      "again": "Scan again",
+      "ready": "Your measure is ready",
+      "cm": "cm",
+      "m": {
+        "height": "Height",
+        "neckGirth": "Neck",
+        "acrossBackShoulderWidth": "Shoulders",
+        "bustGirth": "Chest",
+        "waistGirth": "Waist",
+        "hipGirth": "Hips",
+        "outerArmLengthR": "Arm length",
+        "wristGirthR": "Wrist",
+        "backNeckPointToGroundContoured": "Neck to floor"
+      }
     }
   },
   "bag": {
@@ -624,9 +671,12 @@
     "notifications": "Notifications",
     "notificationsValue": "WhatsApp",
     "language": "Language",
-    "terms": "Terms and privacy",
+    "terms": "Terms",
     "speak": "Speak to Dibra",
-    "signOut": "Sign out"
+    "signOut": "Sign out",
+    "privacy": "Privacy",
+    "deleteAccount": "Delete my account",
+    "faq": "Questions"
   },
   "contactPage": {
     "metaTitle": "Speak to Dibra",
@@ -654,8 +704,8 @@
     "cta": "Begin your thobe"
   },
   "privacyPage": {
-    "metaTitle": "Terms and privacy",
-    "title": "Terms and privacy",
+    "metaTitle": "Privacy",
+    "title": "Privacy",
     "updated": "Last updated 8 December 2026",
     "sections": [
       {
@@ -664,7 +714,7 @@
       },
       {
         "h": "Photos for your measure",
-        "p": "If you measure with your phone, the two photos are used only to take your measure, and are deleted once our master tailor has checked it."
+        "p": "If you measure with your phone, the two photos go to Bodygram, our measuring partner, only to read your measure. We keep the measure, not the photos."
       },
       {
         "h": "Who sees it",
@@ -679,7 +729,8 @@
         "p": "You can ask us to show, correct or delete what we keep, at any time, on WhatsApp or by email."
       }
     ],
-    "note": "A short draft for this preview. The final text comes from the client."
+    "note": "A short draft for this preview. The final text comes from the client.",
+    "deleteLink": "Delete your account"
   },
   "cookies": {
     "title": "Cookies",
@@ -699,5 +750,184 @@
     "body": "Keep Dibra on your home screen, to order and follow your thobes in one tap.",
     "add": "Add to home screen",
     "later": "Not now"
+  },
+  "faqPage": {
+    "metaTitle": "Questions",
+    "title": "Questions",
+    "intro": "What people ask us most, about the measure, the making and the delivery.",
+    "items": [
+      {
+        "q": "How do I give you my measure?",
+        "a": "Five ways: scan with your phone in about two minutes, copy a thobe that fits you, measure with a tape and someone to help, have one of our tailors come to you in Riyadh (SAR 75, taken off your order), or use a measure you already have with us. Every measure is checked by our master tailor before any cloth is cut.",
+        "link": "measure",
+        "linkText": "Choose how to measure"
+      },
+      {
+        "q": "How does the AI scan work?",
+        "a": "You write your height, weight and age, then stand in front of your phone for two photos, one from the front and one from the side. Bodygram, our measuring partner, reads your body’s measures from them, and our master tailor turns them into your thobe’s measure.",
+        "link": "scan",
+        "linkText": "Begin the scan"
+      },
+      {
+        "q": "What does a thobe cost?",
+        "a": "From SAR 450, depending on the cut. Some cloths add to the price, and his name inside the collar is SAR 25. A boy’s thobe is 30% less. Prices include VAT.",
+        "link": "cuts",
+        "linkText": "See the cuts"
+      },
+      {
+        "q": "When will it reach me?",
+        "a": "When you order, we show you the day it reaches you. Delivery across Saudi Arabia takes 5 to 7 days, and express delivery within 48 hours is SAR 60. For Eid al-Fitr, order by 20 February."
+      },
+      {
+        "q": "Where do you deliver?",
+        "a": "To your door anywhere in Saudi Arabia, and across the Gulf. In Riyadh, a tailor can also come to measure you at home."
+      },
+      {
+        "q": "How can I pay?",
+        "a": "Apple Pay, mada, Visa or Mastercard, or in four payments with no interest through Tabby or Tamara."
+      },
+      {
+        "q": "Can I order for my father or my sons?",
+        "a": "Yes. Choose who the thobe is for when you begin. The family book keeps each person’s measure, and reminds you to renew a boy’s measure before Eid, while he is still growing.",
+        "link": "family",
+        "linkText": "Open the family book"
+      },
+      {
+        "q": "Do I measure again for every order?",
+        "a": "No. Your measure is kept for your next thobe. If your size changes, measure again whenever you like."
+      },
+      {
+        "q": "What if it doesn’t fit?",
+        "a": "Tell us within 14 days of delivery and we alter it for free. If it can’t be put right, we make it again.",
+        "link": "returns",
+        "linkText": "Returns and alterations"
+      },
+      {
+        "q": "Is my data safe?",
+        "a": "We keep your measure to make your thobes, and we never sell your details. You can ask us to delete your account and your measures at any time.",
+        "link": "deleteAccount",
+        "linkText": "Delete your account"
+      },
+      {
+        "q": "How do I reach you?",
+        "a": "On WhatsApp or by email. A tailor answers, in Arabic or English.",
+        "link": "contact",
+        "linkText": "Speak to Dibra"
+      }
+    ],
+    "note": "A draft for this preview. The final answers come from the client."
+  },
+  "returnsPage": {
+    "metaTitle": "Returns and alterations",
+    "title": "Returns and alterations",
+    "updated": "Last updated 8 December 2026",
+    "intro": "Every thobe is cut for one man. So instead of returns, we promise the fit.",
+    "sections": [
+      {
+        "h": "If it doesn’t fit",
+        "p": "Tell us within 14 days of delivery. We alter it for free, at our workshop or at your door in Riyadh. If it can’t be put right, we make it again, at no cost."
+      },
+      {
+        "h": "If there is a fault",
+        "p": "A fault in the cloth or the sewing is ours to fix. We repair it, make it again, or refund you, whichever you prefer."
+      },
+      {
+        "h": "Changing your mind",
+        "p": "Because each thobe is cut to your measure, we can’t take one back for a change of mind once the cloth is cut."
+      },
+      {
+        "h": "Cancelling an order",
+        "p": "You can cancel for a full refund until our master tailor has approved your measure and the cloth is cut. Your order page shows each stage.",
+        "link": "follow",
+        "linkText": "Follow your order"
+      },
+      {
+        "h": "Refunds",
+        "p": "A refund goes back the way you paid, as soon as we confirm it."
+      },
+      {
+        "h": "How to ask",
+        "p": "Message us on WhatsApp or email us with your order number. A tailor answers.",
+        "link": "contact",
+        "linkText": "Speak to Dibra"
+      }
+    ],
+    "note": "A draft for this preview. The final policy comes from the client."
+  },
+  "termsPage": {
+    "metaTitle": "Terms",
+    "title": "Terms",
+    "updated": "Last updated 8 December 2026",
+    "sections": [
+      {
+        "h": "Who we are",
+        "p": "Dibra is a tailoring house in Riyadh, making thobes to measure. Our registration details will appear here."
+      },
+      {
+        "h": "Your order",
+        "p": "Your order is confirmed when you pay and we send you its number. We begin cutting once our master tailor has approved your measure."
+      },
+      {
+        "h": "Prices and payment",
+        "p": "Prices are in Saudi riyals and include VAT. You pay when you order, by Apple Pay, mada or card, or in four payments through Tabby or Tamara."
+      },
+      {
+        "h": "Your measure",
+        "p": "Please give us true numbers and follow the steps for the photos or the tape. Our master tailor checks every measure, and calls you if something looks unusual."
+      },
+      {
+        "h": "Making and delivery",
+        "p": "We show you the day your order should reach you. If anything delays it, we tell you straight away."
+      },
+      {
+        "h": "Alterations, returns and cancelling",
+        "p": "How we alter, remake, refund and cancel is on its own page.",
+        "link": "returns",
+        "linkText": "Returns and alterations"
+      },
+      {
+        "h": "Your account and your data",
+        "p": "What we keep and why is on the privacy page. You can delete your account at any time.",
+        "link": "privacy",
+        "linkText": "Privacy"
+      },
+      {
+        "h": "Our work",
+        "p": "The cuts, the photographs and the words on this site belong to Dibra."
+      },
+      {
+        "h": "The law",
+        "p": "These terms follow the laws of the Kingdom of Saudi Arabia."
+      },
+      {
+        "h": "Changes",
+        "p": "We may update these terms. The date at the top shows the latest version."
+      }
+    ],
+    "note": "A draft for this preview. The final terms come from the client and their lawyer."
+  },
+  "deletePage": {
+    "metaTitle": "Delete your account",
+    "title": "Delete your account",
+    "intro": "You can ask us to delete your Dibra account at any time.",
+    "sections": [
+      {
+        "h": "What we delete",
+        "p": "Your account, your saved measures, your family book, your saved designs and your addresses."
+      },
+      {
+        "h": "What we keep",
+        "p": "Your invoices, only for as long as the law asks us to keep them. An order still being made stays open until it reaches you."
+      },
+      {
+        "h": "How to ask",
+        "p": "Message us on WhatsApp from the number on your account, or email us from your account’s email. We confirm when it is done."
+      }
+    ],
+    "ctaWhatsapp": "Ask on WhatsApp",
+    "ctaEmail": "Ask by email",
+    "waText": "Please delete my Dibra account.",
+    "emailSubject": "Delete my account",
+    "note": "A draft for this preview. Accounts are not live yet."
   }
 }

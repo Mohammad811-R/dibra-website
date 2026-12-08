@@ -169,3 +169,17 @@ html[dir="rtl"] .c-drawer[open] { animation-name: c-in-rtl; }
 .ck-btns { display: flex; gap: 10px; flex-wrap: wrap; }
 .ck-btns .wbtn, .ck-btns .wbtn2 { height: 46px; padding: 0 18px; }
 @media (max-width: 760px) { .ck { flex-direction: column; align-items: stretch; } .ck-btns > * { flex: 1 1 auto; } }
+
+/* AI scan: the QR hand-off is for computers only; the measures list stacks on phones. */
+@media (max-width: 760px), (pointer: coarse) { .scan-qr { display: none !important; } }
+@media (max-width: 600px) { .scan-dl { grid-template-columns: minmax(0, 1fr) !important; } .scan-stats { gap: 12px !important; } }
+
+/* Questions page: a plus that turns into a minus when the answer is open. */
+.faq summary { list-style: none; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary:focus-visible { outline: 2px solid var(--kohl); outline-offset: 4px; }
+.faq .faq-mark { position: relative; flex: none; width: 14px; height: 14px; }
+.faq .faq-mark::before, .faq .faq-mark::after { content: ""; position: absolute; top: 6px; left: 0; right: 0; height: 1.5px; background: var(--kohl); }
+.faq .faq-mark::after { transform: rotate(90deg); transition: transform .2s ease; }
+.faq details[open] .faq-mark::after { transform: rotate(0deg); }
+@media (prefers-reduced-motion: reduce) { .faq .faq-mark::after { transition: none; } }

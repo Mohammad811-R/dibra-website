@@ -26,16 +26,25 @@ Deployed on Vercel from `main`: every push redeploys.
 
 ## Pages
 
-Home · The cuts (`/thobes`) · The cloth (`/cloth`) · The family book (`/family`) · Order: for whom, measure, phone scan, cut, details, cloth · Bag · Checkout · Received · In the making (`/orders`) · Account · Contact · About · Terms and privacy.
+Home · The cuts (`/thobes`) · The cloth (`/cloth`) · The family book (`/family`) · Order: for whom, measure, phone scan, cut, details, cloth · Bag · Checkout · Received · In the making (`/orders`) · Account (and `/account/delete`) · Contact · About · Questions (`/faq`) · Returns and alterations (`/returns`) · Terms (`/terms`) · Privacy (`/privacy`).
 
 ## Not real yet (demo only)
 
 - Payment: checkout takes no money; "Pay" places a demo order.
-- Measuring AI: the phone-scan page shows the hand-off and QR code; no photos are processed.
+- Questions, returns, terms, privacy, account deletion, About and cookie texts are drafts for the client to confirm.
 - Sign-in, the family book and the account show demo data.
 - Contact details (phone 054 825 6495, hello@dibra.com, Hittin workshop) are placeholders.
 - Cloth close-up notes: only Pearl Royal comes from the designs; the other nine are drafts.
 
+## AI scan (Bodygram)
+
+The phone-scan step (`/order/scan`) is real when two server values are set (in Vercel: Settings → Environment Variables), then redeployed:
+
+- `BODYGRAM_ORG_ID`: the Organization ID from platform.bodygram.com → Account
+- `BODYGRAM_API_KEY`: the API key from the same page. Server only; never put it in client code or in git.
+
+`POST /api/scan/token` turns the key into a one-scan token; the browser loads Bodygram's Headless SDK, takes the front and side photos, and gets the body measures with that token. Without the two values the page says the scan is not switched on yet and the other ways to measure still work. A free Bodygram account has 5 scans in total. The e2e tests use a stand-in SDK, so they never spend a scan.
+
 ## Static preview
 
-`STATIC_EXPORT=1 BASE_PATH=<prefix> npx next build` writes a static copy to `out/` for design review hosting.
+`STATIC_EXPORT=1 BASE_PATH=<prefix> npx next build` writes a static copy to `out/` for design review hosting. Move `src/app/api` out of the way first: a static copy has no server, so the AI scan routes cannot be exported.

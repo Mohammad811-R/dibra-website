@@ -4,6 +4,7 @@ import { persist } from "zustand/middleware";
 import type { ClothId, CollarTradition, CutId } from "@/domain/catalog/types";
 import { DEFAULT_DETAILS, detailsForTradition, type Details } from "@/domain/order/details";
 import type { MeasureMethod, Relation } from "@/domain/order/measure";
+import type { BodyStats, ScanResult } from "@/domain/order/scan";
 import type { OrderState } from "@/domain/order/state";
 
 export type Destination = "riyadh" | "saudi" | "gulf";
@@ -14,6 +15,10 @@ export interface OrderDraft {
   destination: Destination;
   wearOn: string;
   measureMethod: MeasureMethod;
+  /** Height, weight and age typed before the AI scan. */
+  stats: BodyStats | null;
+  /** The AI scan's body measures, once read. */
+  scan: ScanResult | null;
   cut: CutId;
   tradition: CollarTradition;
   details: Details;
@@ -26,6 +31,8 @@ export const INITIAL_DRAFT: OrderDraft = {
   destination: "riyadh",
   wearOn: "",
   measureMethod: "scan",
+  stats: null,
+  scan: null,
   cut: "majlis",
   tradition: "saudi",
   details: DEFAULT_DETAILS,
@@ -41,6 +48,8 @@ export interface BagItem {
   cloth: ClothId;
   qty: number;
   unitPrice: number;
+  /** The AI scan this thobe is cut from, when there is one. */
+  scan?: ScanResult | null;
 }
 
 export interface PlacedOrder {
@@ -81,7 +90,7 @@ export const useOrder = create<OrderStore>()(
         const d = get();
         const item: BagItem = {
           id: `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`,
-          forWhom: d.forWhom, cut: d.cut, tradition: d.tradition, details: d.details, cloth: d.cloth, qty: 1, unitPrice,
+          forWhom: d.forWhom, cut: d.cut, tradition: d.tradition, details: d.details, cloth: d.cloth, qty: 1, unitPrice, scan: d.scan,
         };
         set({ bag: [...d.bag, item], state: "in_bag" });
       },

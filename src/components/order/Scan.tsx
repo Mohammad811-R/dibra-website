@@ -7,6 +7,8 @@ import { routes } from "@/lib/routes";
 import { Corner, Figure } from "@/components/home/Sections";
 import { IconNeedle } from "@/components/brand/Icons";
 import { OrderBar } from "./OrderChrome";
+import { ScanLive } from "./ScanLive";
+import { useOrder } from "@/state/orderStore";
 
 export function ScanSide() {
   const t = useTranslations("order.scan");
@@ -49,7 +51,8 @@ export function ScanMain() {
       <p className="lbl">{t("step")}</p>
       <h1 className="wh1" style={{ marginTop: 14 }}>{t("title")}</h1>
       <p className="wp" style={{ marginTop: 12 }}>{t("intro")}</p>
-      <div style={{ display: "flex", gap: 28, alignItems: "center", marginTop: 28, padding: 24, border: "1.5px solid var(--kohl)", background: "var(--juss)", flexWrap: "wrap" }}>
+      <ScanLive />
+      <div className="scan-qr" style={{ display: "flex", gap: 28, alignItems: "center", marginTop: 20, padding: 24, border: "1px solid var(--line)", background: "var(--juss)", flexWrap: "wrap" }}>
         <div role="img" aria-label={t("qrLabel")} style={{ flex: "none", width: 132, height: 132, padding: 10, background: "#FFFFFF", border: "1px solid var(--line)", boxSizing: "content-box" }} dangerouslySetInnerHTML={{ __html: qr }} />
         <div style={{ display: "flex", flexDirection: "column", gap: 8, minWidth: 0, flex: "1 1 260px" }}>
           <span className="t" style={{ fontSize: 17 }}>{t("computer")}</span>
@@ -72,11 +75,12 @@ export function ScanMain() {
 
 export function ScanBar() {
   const t = useTranslations("order.scan");
+  const ready = useOrder((s) => s.scan !== null && s.scan !== undefined);
   return (
     <OrderBar>
       <span role="status" style={{ display: "flex", alignItems: "center", gap: 10, marginInlineEnd: "auto" }}>
-        <span aria-hidden="true" style={{ width: 8, height: 8, borderRadius: "50%", background: "var(--adobe)" }} />
-        <span className="s" style={{ fontSize: 14.5 }}>{t("waiting")}</span>
+        <span aria-hidden="true" style={{ width: 8, height: 8, borderRadius: "50%", background: ready ? "var(--sidr)" : "var(--adobe)" }} />
+        <span className="s" style={{ fontSize: 14.5 }}>{ready ? t("ready") : t("waiting")}</span>
       </span>
       <Link className="wbtn" href={routes.cut}>{t("continue")}</Link>
     </OrderBar>

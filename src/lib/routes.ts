@@ -19,6 +19,10 @@ export const routes = {
   about: "/about",
   checkout: "/checkout",
   received: "/order/received",
+  faq: "/faq",
+  returns: "/returns",
+  terms: "/terms",
+  deleteAccount: "/account/delete",
 } as const;
 
 /** WhatsApp number in international form without "+", e.g. "9665XXXXXXXX". Empty hides the button. */

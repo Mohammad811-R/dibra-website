@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { CONTACT_EMAIL } from "@/lib/routes";
+import { CONTACT_EMAIL, routes } from "@/lib/routes";
+import { Link } from "@/i18n/navigation";
 import { SimplePage } from "@/components/site/SimplePage";
 
 type Props = { params: Promise<{ locale: string }> };
@@ -26,6 +27,7 @@ export default async function PrivacyPage({ params }: Props) {
         </section>
       ))}
       <p className="wps" dir="ltr" style={{ textAlign: "start" }}>{CONTACT_EMAIL}</p>
+      <Link className="wlink" href={routes.deleteAccount} style={{ alignSelf: "flex-start" }}>{t("deleteLink")}</Link>
       <p className="s" style={{ fontSize: 13 }}>{t("note")}</p>
     </SimplePage>
   );

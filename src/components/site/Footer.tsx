@@ -41,7 +41,10 @@ export function Footer({ cuts }: { cuts: Cut[] }) {
             <Link href={routes.contact}>{t("houseLinks.whatsapp")}</Link>
             <Link href={routes.tailorVisit}>{t("houseLinks.door")}</Link>
             <Link href={routes.about}>{t("houseLinks.about")}</Link>
-            <Link href={routes.privacy}>{t("houseLinks.terms")}</Link>
+            <Link href={routes.faq}>{t("houseLinks.faq")}</Link>
+            <Link href={routes.returns}>{t("houseLinks.returns")}</Link>
+            <Link href={routes.terms}>{t("houseLinks.terms")}</Link>
+            <Link href={routes.privacy}>{t("houseLinks.privacy")}</Link>
           </div>
         </div>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 20, flexWrap: "wrap", marginTop: 48, paddingTop: 22, borderTop: "1px solid #3A3A40" }}>
