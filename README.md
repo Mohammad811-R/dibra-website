@@ -33,7 +33,7 @@ Home · The cuts (`/thobes`) · The cloth (`/cloth`) · The family book (`/famil
 - Payment: checkout takes no money; "Pay" places a demo order.
 - Measuring AI: the phone-scan page shows the hand-off and QR code; no photos are processed.
 - Sign-in, the family book and the account show demo data.
-- Contact details (phone 054 826 9931, hello@dibra.com, Hittin workshop) are placeholders.
+- Contact details (phone 054 825 6495, hello@dibra.com, Hittin workshop) are placeholders.
 - Cloth close-up notes: only Pearl Royal comes from the designs; the other nine are drafts.
 
 ## Static preview
