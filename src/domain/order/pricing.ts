@@ -23,3 +23,12 @@ export function priceLines({ cutBase, clothAddOn, details }: PriceInput): PriceL
 export function totalPrice(input: PriceInput): number {
   return priceLines(input).reduce((sum, l) => sum + l.amount, 0);
 }
+
+/** Boys' thobes ("junior", ordered for a son) cost 30% less than the cut's price, rounded to the nearest 5 riyals.
+ *  Cloth add-ons and the name in the collar stay the same. Market check, 8 Dec 2026: ready boys' thobes sell for
+ *  about SAR 150 to 250 in Saudi Arabia, so a tailored junior thobe from SAR 315 sits well above them and below the men's cut. */
+export const JUNIOR_RATE = 0.7;
+
+export function cutPrice(base: number, forWhom: string): number {
+  return forWhom === "son" ? Math.round((base * JUNIOR_RATE) / 5) * 5 : base;
+}

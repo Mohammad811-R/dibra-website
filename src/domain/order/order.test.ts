@@ -57,3 +57,16 @@ describe("measure renewal", () => {
     expect(needsRenewal({ personId: "salman", method: "tailor", takenAt: "2024-01-01", status: "approved" }, "father", now)).toBe(false);
   });
 });
+
+import { cutPrice } from "./pricing";
+describe("junior pricing", () => {
+  it("takes 30% off the cut for a son, rounded to 5", () => {
+    expect(cutPrice(520, "son")).toBe(365);
+    expect(cutPrice(450, "son")).toBe(315);
+    expect(cutPrice(690, "son")).toBe(485);
+  });
+  it("keeps the full price for anyone else", () => {
+    expect(cutPrice(520, "self")).toBe(520);
+    expect(cutPrice(520, "father")).toBe(520);
+  });
+});

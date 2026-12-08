@@ -6,7 +6,7 @@ import { Link, useRouter } from "@/i18n/navigation";
 import { routes } from "@/lib/routes";
 import { COLLAR_TRADITIONS, type Cloth, type ClothColour, type ClothSwatch, type Cut, type Locale } from "@/domain/catalog/types";
 import { DETAIL_GROUPS, type DetailGroup, type Details } from "@/domain/order/details";
-import { totalPrice } from "@/domain/order/pricing";
+import { cutPrice, totalPrice } from "@/domain/order/pricing";
 import { useOrder } from "@/state/orderStore";
 import { OrderBar } from "./OrderChrome";
 import { useDetailsSummary } from "./Side";
@@ -24,7 +24,7 @@ export function CutStep({ cuts }: { cuts: Cut[] }) {
   const c = useTranslations("common");
   const locale = useLocale() as Locale;
   const other: Locale = locale === "ar" ? "en" : "ar";
-  const { cut, tradition, set, setTradition } = useOrder();
+  const { cut, tradition, set, setTradition, forWhom } = useOrder();
   const summary = useDetailsSummary();
   return (
     <>
@@ -54,7 +54,7 @@ export function CutStep({ cuts }: { cuts: Cut[] }) {
                   <span className={other === "ar" ? "f-ar-head" : "f-en-head"} lang={other} style={{ fontSize: 18, color: "var(--sidr-d)" }}>{x.name[other]}</span>
                 </span>
                 <span className="wps">{x.line[locale]}</span>
-                <span className="t" style={{ marginTop: "auto", paddingTop: 12, borderTop: "1px solid var(--line)" }}>{c("fromPrice", { price: String(x.fromPrice) })}</span>
+                <span className="t" style={{ marginTop: "auto", paddingTop: 12, borderTop: "1px solid var(--line)" }}>{c("fromPrice", { price: String(cutPrice(x.fromPrice, forWhom)) })}</span>
               </span>
             </button>
           );
@@ -74,7 +74,8 @@ export function CutStep({ cuts }: { cuts: Cut[] }) {
 export function CutBar({ cuts }: { cuts: Cut[] }) {
   const t = useTranslations("order.cut");
   const cut = useOrder((s) => s.cut);
-  const price = cuts.find((c) => c.id === cut)?.fromPrice ?? 0;
+  const forWhom = useOrder((s) => s.forWhom);
+  const price = cutPrice(cuts.find((c) => c.id === cut)?.fromPrice ?? 0, forWhom);
   return (
     <OrderBar>
       <Link className="wbtn" href={routes.details}>{t("continue", { price: String(price) })}</Link>
@@ -163,8 +164,8 @@ export function DetailsBar() {
 
 /* ---------- Step 3 of 3: the cloth ---------- */
 export function useTotal(cuts: Cut[], cloths: Cloth[]) {
-  const { cut, cloth, details } = useOrder();
-  const base = cuts.find((c) => c.id === cut)?.fromPrice ?? 0;
+  const { cut, cloth, details, forWhom } = useOrder();
+  const base = cutPrice(cuts.find((c) => c.id === cut)?.fromPrice ?? 0, forWhom);
   const addOn = cloths.find((c) => c.id === cloth)?.addOn ?? 0;
   return totalPrice({ cutBase: base, clothAddOn: addOn, details });
 }
