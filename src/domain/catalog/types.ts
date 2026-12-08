@@ -26,3 +26,25 @@ export interface ClothSwatch {
 
 export const COLLAR_TRADITIONS = ["saudi", "qatari", "emirati", "kuwaiti"] as const;
 export type CollarTradition = (typeof COLLAR_TRADITIONS)[number];
+
+export type ClothId =
+  | "pearl-royal" | "pearl-fine" | "ivory-cotton" | "sand" | "cloud"
+  | "rock" | "mountain-wool" | "coffee" | "sidr" | "night";
+export type Mill = "japan" | "korea" | "england";
+export type Season = "all" | "summer" | "winter" | "cotton" | "wool";
+export type Material = "satin" | "poly" | "cotton" | "wool";
+
+export interface Cloth {
+  id: ClothId;
+  colour: ClothColour;
+  name: Localized;
+  mill: Mill;
+  season: Season;
+  /** Add-on to the cut price, SAR. */
+  addOn: number;
+  available: boolean;
+  /** For the 3D preview. */
+  material: Material;
+  dark: boolean;
+  image: string;
+}

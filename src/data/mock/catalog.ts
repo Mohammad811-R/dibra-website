@@ -1,7 +1,8 @@
 import type { ClothSwatch, Cut } from "@/domain/catalog/types";
+import { CLOTHS } from "./cloths";
 import type { FabricsRepo, ModelsRepo } from "@/data/repos";
 
-const CUTS: Cut[] = [
+export const CUTS: Cut[] = [
   {
     id: "majlis",
     name: { en: "Al-Majlis", ar: "المجلس" },
@@ -102,7 +103,7 @@ const CUTS: Cut[] = [
   },
 ];
 
-const SWATCHES: ClothSwatch[] = [
+export const SWATCHES: ClothSwatch[] = [
   { colour: "pearl", name: { en: "Pearl", ar: "اللؤلؤ" }, hex: "#F3F1EB", image: "/img/cloth-pearl.jpg" },
   { colour: "ivory", name: { en: "Ivory", ar: "العاج" }, hex: "#ECE4D3", image: "/img/cloth-ivory.jpg" },
   { colour: "sand", name: { en: "Sand", ar: "الرمل" }, hex: "#D8CAB0", image: "/img/cloth-sand.jpg" },
@@ -127,5 +128,11 @@ export const mockModelsRepo: ModelsRepo = {
 export const mockFabricsRepo: FabricsRepo = {
   async swatches() {
     return SWATCHES;
+  },
+  async cloths() {
+    return CLOTHS;
+  },
+  async cloth(id) {
+    return CLOTHS.find((c) => c.id === id);
   },
 };

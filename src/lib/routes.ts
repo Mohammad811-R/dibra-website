@@ -13,6 +13,8 @@ export const routes = {
   tailorVisit: "/tailor-visit",
   privacy: "/privacy",
   details: "/order/details",
+  cut: "/order/cut",
+  orderCloth: "/order/cloth",
   contact: "/contact",
 } as const;
 

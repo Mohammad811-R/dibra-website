@@ -192,5 +192,229 @@
     "tailorNote": "Every measure is checked by our master tailor before any cloth is cut. If something looks unusual, he calls you.",
     "facts": "From SAR 450 · Your measure by AI, from your phone · Sewn in our Riyadh workshop",
     "cta": "Begin your thobe"
+  },
+  "order": {
+    "back": "Back",
+    "homeLabel": "Dibra, home",
+    "stepOf": "{n} / {total}",
+    "forWhom": {
+      "label": "For whom",
+      "options": {
+        "self": "Myself",
+        "father": "My father",
+        "son": "My son",
+        "other": "Someone else"
+      },
+      "whereTitle": "Where should it arrive?",
+      "where": {
+        "riyadh": {
+          "title": "In Riyadh",
+          "body": "A tailor can come and measure you at home."
+        },
+        "saudi": {
+          "title": "Elsewhere in Saudi Arabia",
+          "body": "Delivered to your door in 5 to 7 days."
+        },
+        "gulf": {
+          "title": "Outside Saudi Arabia",
+          "body": "Shipped across the Gulf."
+        }
+      },
+      "wearLabel": "Wear it on (optional)",
+      "wearPlaceholder": "Eid al-Fitr",
+      "wearNote": "We tell you now if we can make it in time.",
+      "continue": "Continue"
+    },
+    "measure": {
+      "title": "Your measure",
+      "intro": "Taken once, kept for every thobe after.",
+      "aiBadge": "AI measure",
+      "methods": {
+        "scan": {
+          "title": "Scan with your phone",
+          "body": "Two photographs, about two minutes. Works anywhere."
+        },
+        "copy": {
+          "title": "Copy a thobe that fits you",
+          "body": "Lay it flat and follow ten short steps."
+        },
+        "tape": {
+          "title": "Measure with a tape",
+          "body": "A helper, a tape and short films to guide you."
+        },
+        "tailor": {
+          "title": "A tailor comes to you",
+          "body": "In Riyadh. SAR 75, taken off your order."
+        },
+        "saved": {
+          "title": "Use a saved measure",
+          "body": "Yours from Ramadan 1447, already checked."
+        }
+      },
+      "note": "Every measure is checked by our master tailor before any cloth is cut. If something looks unusual, he calls you.",
+      "beginScan": "Begin the scan",
+      "continue": "Continue"
+    },
+    "preview": {
+      "label": "3D preview",
+      "deg": "360°",
+      "canvasLabel": "Your thobe in 3D. Drag to turn it.",
+      "turnLeft": "Turn left",
+      "turnRight": "Turn right",
+      "view": "View",
+      "front": "Front",
+      "side": "Side",
+      "back": "Back",
+      "dragHint": "Drag to turn it all the way round",
+      "noGlHint": "Turn it to see every side",
+      "noGl": "The 3D preview needs a newer browser.",
+      "cut": "The cut",
+      "details": "The details",
+      "cloth": "The cloth"
+    },
+    "summary": {
+      "collar": {
+        "round": "Round collar",
+        "square": "Square collar",
+        "qatari": "Qatari collar",
+        "band": "Band collar",
+        "none": "No collar"
+      },
+      "front": {
+        "hiddenButtons": "hidden buttons",
+        "visibleButtons": "visible buttons",
+        "hiddenZip": "hidden zip",
+        "tassel": "tassel"
+      },
+      "cuff": {
+        "plain": "plain cuffs",
+        "cufflink": "cufflinks",
+        "double": "double cuffs"
+      }
+    },
+    "cut": {
+      "step": "Step 1 of 3 · The cut",
+      "title": "What is it for?",
+      "intro": "Six cuts, each made for a part of a man’s week.",
+      "collarLabel": "Collar",
+      "details": "The details",
+      "change": "Change",
+      "continue": "Continue · from SAR {price}"
+    },
+    "details": {
+      "step": "Step 2 of 3 · The details",
+      "title": "Make it yours",
+      "reset": "Reset",
+      "groups": {
+        "collar": "Collar",
+        "firmness": "Collar firmness",
+        "collarButtons": "Collar buttons",
+        "front": "Front",
+        "cuff": "Cuff",
+        "pocket": "Chest pocket",
+        "sidePockets": "Side pockets",
+        "buttons": "Buttons",
+        "fit": "Fit",
+        "length": "Length"
+      },
+      "firmnessNote": "How firmly the collar stands.",
+      "options": {
+        "collar": {
+          "round3": "Round 3 cm",
+          "round35": "Round 3.5 cm",
+          "round4": "Round 4 cm",
+          "square": "Square",
+          "qatari": "Qatari",
+          "band": "Band",
+          "none": "No collar"
+        },
+        "firmness": {
+          "soft": "Soft",
+          "medium": "Medium",
+          "firm": "Firm"
+        },
+        "collarButtons": {
+          "hidden": "Hidden",
+          "visible": "Visible"
+        },
+        "front": {
+          "hiddenButtons": "Hidden buttons",
+          "visibleButtons": "Visible buttons",
+          "hiddenZip": "Hidden zip"
+        },
+        "cuff": {
+          "plain": "Plain",
+          "cufflink": "Cufflink",
+          "double": "Double"
+        },
+        "pocket": {
+          "none": "None",
+          "square": "Square",
+          "pointed": "Pointed",
+          "hidden": "Hidden"
+        },
+        "sidePockets": {
+          "hidden": "Hidden",
+          "visible": "Visible"
+        },
+        "buttons": {
+          "pearlResin": "Pearl resin",
+          "hornLook": "Horn look",
+          "pressStud": "Press stud"
+        },
+        "fit": {
+          "relaxed": "Relaxed",
+          "classic": "Classic",
+          "close": "Close"
+        },
+        "length": {
+          "ankle": "To the ankle",
+          "justAbove": "Just above"
+        }
+      },
+      "monogramTitle": "Inside the collar",
+      "monogramPrice": "+ SAR 25",
+      "monogramBody": "His name, embroidered in Arabic thread where only he will see it.",
+      "monogramLabel": "Name inside the collar",
+      "monogramPlaceholder": "عبدالعزيز",
+      "continue": "Continue to the cloth"
+    },
+    "cloth": {
+      "step": "Step 3 of 3 · The cloth",
+      "title": "The cloth",
+      "intro": "From mills in Japan, Korea and England, chosen by our tailors.",
+      "search": "Search cloth",
+      "filter": "Filter",
+      "all": "All",
+      "included": "Included",
+      "addOn": "+ SAR {price}",
+      "unavailable": "Back in two weeks",
+      "seeCloser": "See {name} closer",
+      "alt": "{name} cloth",
+      "total": "Total",
+      "totalValue": "SAR {price}",
+      "addToBag": "Add to bag",
+      "empty": "No cloth matches that search.",
+      "mills": {
+        "japan": "Japan",
+        "korea": "Korea",
+        "england": "England"
+      },
+      "seasons": {
+        "all": "all seasons",
+        "summer": "summer weight",
+        "winter": "winter weight",
+        "cotton": "pure cotton",
+        "wool": "winter wool"
+      },
+      "closeUp": "Close-up",
+      "closeUpAlt": "{name} cloth, close up",
+      "seeOnThobe": "See it on the thobe",
+      "libraryNote": "Feel, weight and care for this cloth are in the cloth library.",
+      "openLibrary": "Open the cloth library",
+      "choose": "Choose this cloth · {price}",
+      "chooseIncluded": "Choose this cloth · included",
+      "closeLabel": "Close"
+    }
   }
 }
