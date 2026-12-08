@@ -589,5 +589,19 @@
     "begin": "Begin your thobe",
     "seeCuts": "See the six cuts",
     "detailAlt": "{name} cloth, detail {n}"
+  },
+  "familyPage": {
+    "eyebrow": "The family book",
+    "title": "Your family at Dibra",
+    "body": "Every thobe your family has had from us, with its cloth, its cut and its measure. Kept for whoever needs it next.",
+    "imageAlt": "A father pouring coffee for his own father in a Najdi majlis while a boy sleeps on the carpet beside them",
+    "listLabel": "Your family",
+    "you": "You",
+    "add": "Add",
+    "beforeEid": "Before Eid",
+    "orderFor": "Order for him",
+    "renew": "Renew his measure",
+    "seeThobes": "See his thobes",
+    "closing": "One day Faisal will order his own. His measure, and his father’s, will be waiting."
   }
 }

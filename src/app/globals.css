@@ -154,3 +154,9 @@ html[dir="rtl"] .c-drawer[open] { animation-name: c-in-rtl; }
 @media (prefers-reduced-motion: reduce) { .c-drawer[open] { animation: none; } }
 @media (max-width: 980px) { .c-g5 { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; } .c-band { flex-direction: column; align-items: flex-start !important; } }
 @media (max-width: 600px) { .c-g5 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 12px !important; } .c-band { padding: 28px 22px !important; } }
+
+/* Family book (boards 40/54) */
+.f-person { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; padding-block: 6px; padding-inline: 6px 18px; border: 1px solid var(--line); background: var(--juss); color: var(--kohl); text-decoration: none; font-family: var(--f-body); font-size: 15px; }
+.f-person:hover { border-color: var(--kohl); color: var(--kohl); }
+.f-g3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+@media (max-width: 980px) { .f-g3 { grid-template-columns: minmax(0, 1fr); } }
