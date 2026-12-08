@@ -1,0 +1,136 @@
+{
+  "meta": {
+    "title": "Dibra · A Najdi tailoring house",
+    "description": "Thobes cut in Najd for you, your father and your sons. We keep every measure in the family book and renew it before Eid."
+  },
+  "common": {
+    "brand": "DIBRA",
+    "najd": "NAJD",
+    "homeLabel": "Dibra, home",
+    "fromPrice": "From SAR {price}",
+    "choose": "Choose",
+    "otherLanguage": "العربية",
+    "thisLanguage": "English",
+    "account": "Account",
+    "bag": "Your bag",
+    "mainNav": "Main",
+    "whatsapp": "Speak to Dibra on WhatsApp"
+  },
+  "announce": {
+    "text": "Eid al-Fitr thobes are open. Order by 20 February to wear it on Eid.",
+    "cta": "Start an Eid order"
+  },
+  "nav": {
+    "thobes": "Thobes",
+    "cloth": "Cloth",
+    "how": "How it works",
+    "family": "The family book",
+    "door": "At your door",
+    "begin": "Begin an order"
+  },
+  "hero": {
+    "eyebrow": "A Najdi tailoring house",
+    "line1": "You look after everyone.",
+    "line2": "We look after your thobe.",
+    "other": "تدبّر أمور الكل… وحنا ندبّر ثوبك",
+    "body": "Thobes cut in Najd for you, your father and your sons. We keep every measure in the family book and renew it before Eid, so each thobe fits on the day.",
+    "primary": "Begin your thobe",
+    "secondary": "See the six cuts",
+    "facts": "From SAR 450 · Your measure by AI, from your phone · Sewn in our Riyadh workshop",
+    "imageAlt": "A father and his young son in white thobes walking hand in hand through a Najdi mud-brick alley"
+  },
+  "promises": {
+    "label": "What you can count on",
+    "items": [
+      { "title": "A master tailor checks every measure", "body": "Before any cloth is cut. If something looks unusual, he calls you." },
+      { "title": "Measured by AI, from your phone", "body": "Two photos, about two minutes. Or a tape, a thobe you own, or a tailor at your door." },
+      { "title": "Cloth from Japan, Korea and England", "body": "Chosen by our tailors, for every season." },
+      { "title": "Sewn in Riyadh", "body": "In our own workshop. Follow every step from your phone." }
+    ]
+  },
+  "cuts": {
+    "eyebrow": "The cuts",
+    "title": "Six cuts, each made for a part of a man’s week.",
+    "link": "Begin an order"
+  },
+  "how": {
+    "eyebrow": "How it works",
+    "title": "Four steps, all from your phone.",
+    "steps": [
+      { "title": "Choose who it is for", "body": "You, your father, one of your sons. Each has his own measure, kept under his name." },
+      { "title": "Give your measure", "body": "Scan with your phone in two minutes, copy a thobe that fits, use a tape, or have a tailor come to you." },
+      { "title": "Choose the cut and the cloth", "body": "Six cuts, a library of cloth, and the small details: the collar, the buttons, the cuffs." },
+      { "title": "Follow it in the workshop", "body": "See it measured, cut and sewn, then delivered to your door." }
+    ],
+    "primary": "Begin your thobe",
+    "secondary": "Or have a tailor come to you"
+  },
+  "scan": {
+    "eyebrow": "Measured by AI",
+    "title": "Your measure, from two photos.",
+    "body": "Stand in front of your phone for two photos, one from the front and one from the side. Our AI reads your measure from them, and our master tailor checks it before any cloth is cut.",
+    "steps": [
+      "Wear a thobe that fits you well, or close-fitting clothes.",
+      "Stand the phone upright on a table at waist height.",
+      "Step back two to three metres, against a plain wall.",
+      "Enter your height. A voice counts you in for each photo."
+    ],
+    "primary": "Begin the scan",
+    "secondary": "See the four ways to measure",
+    "front": "Front",
+    "side": "Side",
+    "watch": "Watch how it works",
+    "videoLabel": "The video: how the AI scan works"
+  },
+  "family": {
+    "eyebrow": "The family book",
+    "title": "One day Faisal will order his own. His measure, and his father’s, will be waiting.",
+    "body": "Every thobe your family has had from us, with its cloth, its cut and its measure. Kept for whoever needs it next, and renewed before Eid while the boys are still growing.",
+    "cta": "Open the family book",
+    "people": [
+      { "initial": "S", "name": "Salman", "relation": "Your father", "note": "Measured at home in Riyadh, Shawwal 1447 · 9 thobes", "badge": "" },
+      { "initial": "F", "name": "Faisal, 11", "relation": "Your son", "note": "6 thobes · his name inside every collar", "badge": "Before Eid" },
+      { "initial": "S", "name": "Saud, 7", "relation": "Your son", "note": "2 thobes", "badge": "" }
+    ]
+  },
+  "cloth": {
+    "eyebrow": "The cloth",
+    "title": "Cloth from mills in Japan, Korea and England.",
+    "body": "Chosen by our tailors. Light cloth for summer, heavier cloth for winter, and the one you wear for Eid.",
+    "link": "See all the cloth",
+    "alt": "{name} cloth"
+  },
+  "door": {
+    "eyebrow": "At your door",
+    "title": "A tailor can come to you.",
+    "body": "In Riyadh, one of our tailors takes your measure at home. SAR 75, taken off your order.",
+    "note": "Every measure, wherever it was taken, is checked by our master tailor before any cloth is cut.",
+    "cta": "Book a tailor",
+    "imageAlt": "A tailor’s hands measuring the collar of a white thobe, a silver agate ring on his finger and black prayer beads on the table"
+  },
+  "closing": {
+    "line1": "You look after everyone.",
+    "line2": "We look after your thobe.",
+    "other": "تدبّر أمور الكل… وحنا ندبّر ثوبك",
+    "cta": "Begin your thobe"
+  },
+  "footer": {
+    "about": "Thobes cut in Najd, for you, your father and your sons.",
+    "cuts": "The cuts",
+    "order": "Order",
+    "orderLinks": {
+      "begin": "Begin an order",
+      "measure": "Your measure",
+      "cloth": "The cloth",
+      "family": "The family book",
+      "follow": "Follow your order"
+    },
+    "house": "The House",
+    "houseLinks": {
+      "whatsapp": "Speak to Dibra on WhatsApp",
+      "door": "A tailor at your door",
+      "terms": "Terms and privacy"
+    },
+    "copyright": "© 2026 Dibra · Najd"
+  }
+}

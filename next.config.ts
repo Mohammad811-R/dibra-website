@@ -1,17 +1,19 @@
 import type { NextConfig } from "next";
+import createNextIntlPlugin from "next-intl/plugin";
+
+const withNextIntl = createNextIntlPlugin();
+
+// STATIC_EXPORT=1 builds a plain static copy (used for design review previews).
+const isExport = process.env.STATIC_EXPORT === "1";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  ...(isExport ? { output: "export", trailingSlash: true } : {}),
+  images: { unoptimized: isExport },
   turbopack: {
     rules: {
-      "*.css": {
-        loaders: ["@tailwindcss/turbopack"],
-        as: "*.css",
-      },
+      "*.css": { loaders: ["@tailwindcss/turbopack"], as: "*.css" },
     },
   },
 };
 
-export default nextConfig;
+export default withNextIntl(nextConfig);

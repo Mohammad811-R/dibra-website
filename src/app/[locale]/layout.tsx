@@ -1,0 +1,36 @@
+import type { Metadata } from "next";
+import type { ReactNode } from "react";
+import { notFound } from "next/navigation";
+import { NextIntlClientProvider, hasLocale } from "next-intl";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { IBM_Plex_Sans_Arabic, Jost, Libre_Caslon_Display, Reem_Kufi } from "next/font/google";
+import { routing } from "@/i18n/routing";
+import "../globals.css";
+
+const caslon = Libre_Caslon_Display({ weight: "400", subsets: ["latin"], display: "swap", variable: "--font-caslon" });
+const jost = Jost({ weight: ["400", "500"], subsets: ["latin"], display: "swap", variable: "--font-jost" });
+const reem = Reem_Kufi({ weight: ["400", "500"], subsets: ["arabic"], display: "swap", variable: "--font-reem" });
+const plexAr = IBM_Plex_Sans_Arabic({ weight: ["400", "500"], subsets: ["arabic"], display: "swap", variable: "--font-plex-ar" });
+
+export function generateStaticParams() {
+  return routing.locales.map((locale) => ({ locale }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "meta" });
+  return { title: t("title"), description: t("description") };
+}
+
+export default async function LocaleLayout({ children, params }: { children: ReactNode; params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) notFound();
+  setRequestLocale(locale);
+  return (
+    <html lang={locale} dir={locale === "ar" ? "rtl" : "ltr"} className={`${caslon.variable} ${jost.variable} ${reem.variable} ${plexAr.variable}`}>
+      <body>
+        <NextIntlClientProvider>{children}</NextIntlClientProvider>
+      </body>
+    </html>
+  );
+}
