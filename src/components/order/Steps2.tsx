@@ -2,7 +2,7 @@
 import Image from "next/image";
 import { useMemo, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { Link } from "@/i18n/navigation";
+import { Link, useRouter } from "@/i18n/navigation";
 import { routes } from "@/lib/routes";
 import { COLLAR_TRADITIONS, type Cloth, type ClothColour, type ClothSwatch, type Cut, type Locale } from "@/domain/catalog/types";
 import { DETAIL_GROUPS, type DetailGroup, type Details } from "@/domain/order/details";
@@ -238,13 +238,15 @@ export function ClothStep({ cloths, swatches }: { cloths: Cloth[]; swatches: Clo
 export function ClothBar({ cuts, cloths }: { cuts: Cut[]; cloths: Cloth[] }) {
   const t = useTranslations("order.cloth");
   const total = useTotal(cuts, cloths);
+  const router = useRouter();
+  const addToBag = useOrder((s) => s.addToBag);
   return (
     <OrderBar>
       <span style={{ display: "flex", alignItems: "baseline", gap: 14 }}>
         <span className="lbl">{t("total")}</span>
         <span className="wh3" aria-live="polite" style={{ fontSize: 28 }}>{t("totalValue", { price: String(total) })}</span>
       </span>
-      <Link className="wbtn" href={routes.bag}>{t("addToBag")}</Link>
+      <button type="button" className="wbtn" onClick={() => { addToBag(total); router.push(routes.bag); }}>{t("addToBag")}</button>
     </OrderBar>
   );
 }

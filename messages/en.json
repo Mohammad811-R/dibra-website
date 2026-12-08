@@ -415,6 +415,156 @@
       "choose": "Choose this cloth · {price}",
       "chooseIncluded": "Choose this cloth · included",
       "closeLabel": "Close"
+    },
+    "scan": {
+      "side": "Two photographs",
+      "front": "Front",
+      "frontNote": "Arms a little away from your body",
+      "sideLabel": "Side",
+      "sideNote": "Turn right, arms relaxed",
+      "note": "Every measure is checked by our master tailor before any cloth is cut. If something looks unusual, he calls you.",
+      "step": "Your measure · by AI",
+      "title": "Scan with your phone",
+      "intro": "Two photographs, about two minutes. Our AI reads your measure from them.",
+      "qrLabel": "QR code to continue on your phone",
+      "computer": "On a computer? Continue on your phone.",
+      "computerBody": "Point your phone’s camera at this code. The scan opens on your phone, and your measure comes back here.",
+      "sendLink": "Send the link to my phone instead",
+      "before": "Before you begin",
+      "waiting": "Waiting for your two photos",
+      "continue": "Continue"
     }
+  },
+  "bag": {
+    "title": "Your bag",
+    "for": {
+      "self": "For you",
+      "father": "For your father",
+      "son": "For your son",
+      "other": "For someone else"
+    },
+    "junior": "junior",
+    "edit": "Edit",
+    "remove": "Remove",
+    "oneLess": "One less",
+    "oneMore": "One more",
+    "lineCollar": {
+      "round3": "round collar 3 cm",
+      "round35": "round collar 3.5 cm",
+      "round4": "round collar 4 cm",
+      "square": "square collar",
+      "qatari": "Qatari collar",
+      "band": "band collar",
+      "none": "no collar"
+    },
+    "monogram": "his name inside the collar",
+    "gift": "Delivered in the Dibra box. Add a note for a gift.",
+    "giftNote": "A note for the gift",
+    "promo": "Promotion code",
+    "apply": "Apply",
+    "promoInvalid": "That code isn’t valid.",
+    "subtotal": "Subtotal · {count, plural, one {# thobe} other {# thobes}}",
+    "deliveryRiyadh": "Delivery in Riyadh",
+    "deliverySaudi": "Delivery in Saudi Arabia",
+    "deliveryGulf": "Delivery across the Gulf",
+    "included": "Included",
+    "total": "Total",
+    "vat": "Prices include VAT.",
+    "checkout": "Checkout",
+    "empty": "Your bag is empty.",
+    "emptyCta": "Begin your thobe",
+    "price": "SAR {price}"
+  },
+  "checkout": {
+    "title": "Checkout",
+    "deliverTo": "1 · Deliver to",
+    "places": {
+      "home": "Home",
+      "office": "Office",
+      "family": "Family house"
+    },
+    "address": "Hittin, Riyadh",
+    "addressNote": "Left at the door, or with whoever answers",
+    "change": "Change",
+    "when": "2 · When",
+    "beforeEid": "Before Eid",
+    "beforeEidNote": "By Thursday 4 March · included",
+    "express": "Express",
+    "expressNote": "Within 48 hours · + SAR 60",
+    "contact": "3 · Contact",
+    "name": "Full name",
+    "namePlaceholder": "Abdulaziz",
+    "mobile": "Mobile",
+    "mobilePlaceholder": "5X XXX XXXX",
+    "whatsapp": "Send me updates on WhatsApp",
+    "payment": "4 · Payment",
+    "pay": {
+      "applepay": {
+        "title": "Apple Pay",
+        "body": "The quickest way to pay"
+      },
+      "mada": {
+        "title": "mada",
+        "body": "Saudi debit cards"
+      },
+      "card": {
+        "title": "Visa or Mastercard",
+        "body": "Cards issued anywhere"
+      },
+      "bnpl": {
+        "title": "Pay in four, no interest",
+        "body": "Through Tabby or Tamara"
+      }
+    },
+    "count": "{count, plural, one {# thobe} other {# thobes}}",
+    "deliveryBeforeEid": "Delivery before Eid",
+    "deliveryExpress": "Express delivery",
+    "included": "Included",
+    "totalVat": "Total, VAT included",
+    "payCta": "Pay SAR {price}",
+    "errName": "Write the name we should deliver to.",
+    "errMobile": "A Saudi mobile has 9 digits and starts with 5.",
+    "demoNote": "No payment is taken on this preview."
+  },
+  "received": {
+    "commission": "Commission no. {no}",
+    "title": "Received, with thanks.",
+    "body": "Your measures are with our master tailor now. {count, plural, =1 {Your thobe will} =2 {Two thobes will} =3 {Three thobes will} =4 {Four thobes will} =5 {Five thobes will} other {# thobes will}} reach you in Hittin by Thursday 4 March, before Eid.",
+    "follow": "Follow its making",
+    "home": "Back to the House"
+  },
+  "making": {
+    "title": "In the making",
+    "eta": "Reaching you by Thursday 4 March, before Eid.",
+    "stages": {
+      "approved": {
+        "title": "Measure approved",
+        "body": "Checked by our master tailor"
+      },
+      "cut": {
+        "title": "Cloth cut",
+        "body": "{cloth}, {mill} · 24 February"
+      },
+      "sewn": {
+        "title": "Sewn",
+        "body": "In our Riyadh workshop now"
+      },
+      "finished": {
+        "title": "Finished by hand",
+        "body": "Collar, cuffs, buttons and {name}’s name",
+        "bodyPlain": "Collar, cuffs and buttons"
+      },
+      "checked": {
+        "title": "Checked against your measure",
+        "body": "And against the Dibra standard"
+      },
+      "onWay": {
+        "title": "On its way",
+        "body": "To Hittin, Riyadh · by 4 March"
+      }
+    },
+    "tailor": "Speak to the tailor",
+    "none": "You have no order in the workshop yet.",
+    "noneCta": "Begin your thobe"
   }
 }

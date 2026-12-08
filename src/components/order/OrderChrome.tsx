@@ -18,7 +18,7 @@ export function OrderHeader({ back, n, total }: { back: string; n: number; total
   const t = useTranslations("order");
   const locale = useLocale();
   return (
-    <header style={{ background: "var(--tin)" }}>
+    <header style={{ background: "var(--tin)", borderBottom: total > 0 ? undefined : "1px solid var(--line)" }}>
       <div className="wc" style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", alignItems: "center", height: 84 }}>
         <Link href={back} style={{ justifySelf: "start", display: "inline-flex", alignItems: "center", gap: 8, minHeight: 44, fontSize: 14.5, color: "var(--kohl)", textDecoration: "none" }}>
           <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" className="rtl:-scale-x-100" style={{ display: "block", flex: "none" }}><path d="M15 5 L8 12 L15 19" /></svg>
@@ -27,15 +27,15 @@ export function OrderHeader({ back, n, total }: { back: string; n: number; total
         <Link href={routes.home} aria-label={t("homeLabel")} style={{ justifySelf: "center", textDecoration: "none" }}>
           <Logo locale={locale} />
         </Link>
-        <span style={{ justifySelf: "end", fontSize: 14, letterSpacing: ".08em", color: "var(--muted)" }}>{t("stepOf", { n: String(n), total: String(total) })}</span>
+        {total > 0 ? <span style={{ justifySelf: "end", fontSize: 14, letterSpacing: ".08em", color: "var(--muted)" }}>{t("stepOf", { n: String(n), total: String(total) })}</span> : <span />}
       </div>
-      <div className="wc">
+      {total > 0 ? <div className="wc">
         <div aria-hidden="true" style={{ display: "flex", gap: 6 }}>
           {Array.from({ length: total }, (_, i) => (
             <span key={i} style={{ flex: 1, height: 2, background: i < n ? "var(--kohl)" : "var(--line)" }} />
           ))}
         </div>
-      </div>
+      </div> : null}
     </header>
   );
 }

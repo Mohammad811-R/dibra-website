@@ -32,7 +32,33 @@ export const INITIAL_DRAFT: OrderDraft = {
   cloth: "pearl-royal",
 };
 
+export interface BagItem {
+  id: string;
+  forWhom: Relation;
+  cut: CutId;
+  tradition: CollarTradition;
+  details: Details;
+  cloth: ClothId;
+  qty: number;
+  unitPrice: number;
+}
+
+export interface PlacedOrder {
+  no: string;
+  state: OrderState;
+  items: BagItem[];
+  total: number;
+  placedAt: string;
+}
+
 interface OrderStore extends OrderDraft {
+  bag: BagItem[];
+  orders: PlacedOrder[];
+  addToBag: (unitPrice: number) => void;
+  setQty: (id: string, qty: number) => void;
+  removeFromBag: (id: string) => void;
+  editFromBag: (id: string) => void;
+  placeOrder: (total: number) => PlacedOrder;
   set: (patch: Partial<OrderDraft>) => void;
   setTradition: (t: CollarTradition) => void;
   setDetail: <K extends keyof Details>(key: K, value: Details[K]) => void;
@@ -49,7 +75,41 @@ export const useOrder = create<OrderStore>()(
       setDetail: (key, value) => set({ details: { ...get().details, [key]: value } }),
       resetDetails: () => set({ details: { ...detailsForTradition(get().tradition), monogram: "" } }),
       reset: () => set(INITIAL_DRAFT),
+      bag: [],
+      orders: [],
+      addToBag: (unitPrice) => {
+        const d = get();
+        const item: BagItem = {
+          id: `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`,
+          forWhom: d.forWhom, cut: d.cut, tradition: d.tradition, details: d.details, cloth: d.cloth, qty: 1, unitPrice,
+        };
+        set({ bag: [...d.bag, item], state: "in_bag" });
+      },
+      setQty: (id, qty) => set({ bag: get().bag.map((i) => (i.id === id ? { ...i, qty: Math.max(1, Math.min(20, qty)) } : i)) }),
+      removeFromBag: (id) => set({ bag: get().bag.filter((i) => i.id !== id) }),
+      editFromBag: (id) => {
+        const i = get().bag.find((x) => x.id === id);
+        if (!i) return;
+        set({ forWhom: i.forWhom, cut: i.cut, tradition: i.tradition, details: i.details, cloth: i.cloth, bag: get().bag.filter((x) => x.id !== id) });
+      },
+      placeOrder: (total) => {
+        const d = get();
+        const no = String(218 + d.orders.length).padStart(4, "0");
+        const order: PlacedOrder = { no, state: "making", items: d.bag, total, placedAt: new Date().toISOString() };
+        set({ orders: [order, ...d.orders], bag: [], ...INITIAL_DRAFT });
+        return order;
+      },
     }),
-    { name: "dibra-order", version: 1 },
+    {
+      name: "dibra-order",
+      version: 2,
+      skipHydration: true,
+      // v1 had no bag or orders: keep the draft, start them empty.
+      migrate: (persisted, version) => {
+        const p = (persisted ?? {}) as Partial<OrderStore>;
+        if (version < 2) return { ...p, bag: [], orders: [] } as OrderStore;
+        return p as OrderStore;
+      },
+    },
   ),
 );

@@ -66,12 +66,28 @@ export function HowItWorks() {
   );
 }
 
-function Corner({ pos }: { pos: "ts" | "te" | "bs" | "be" }) {
+export function Corner({ pos, size = 18 }: { pos: "ts" | "te" | "bs" | "be"; size?: number }) {
   const b = "1.5px solid var(--adobe)";
-  const s: React.CSSProperties = { position: "absolute", width: 18, height: 18 };
+  const s: React.CSSProperties = { position: "absolute", width: size, height: size };
   if (pos[0] === "t") { s.top = 0; s.borderTop = b; } else { s.bottom = 0; s.borderBottom = b; }
   if (pos[1] === "s") { s.insetInlineStart = 0; s.borderInlineStart = b; } else { s.insetInlineEnd = 0; s.borderInlineEnd = b; }
   return <span aria-hidden="true" style={s} />;
+}
+
+export function Figure({ side, stroke = "#F8F4EC", width = 104 }: { side: boolean; stroke?: string; width?: number }) {
+  return (
+        <svg aria-hidden="true" viewBox="0 0 100 190" width={width} height={Math.round(width * 1.9)} fill="none" stroke={stroke} strokeWidth="1.3" strokeDasharray="3 3" strokeLinejoin="round" style={{ display: "block" }}>
+          <circle cx="50" cy="16" r="10" />
+          {side ? (
+            <>
+              <path d="M46 26 L45 32 Q36 36 37 50 L38 112 L40 180 L52 180 L55 112 L57 60 Q60 40 56 32 L54 26" />
+              <path d="M44 40 L43 98 L50 99 L52 52" />
+            </>
+          ) : (
+            <path d="M44 26 L44 31 L28 35 Q22 37 21 45 L17 98 L24 99 L30 52 L32 52 L33 112 L36 180 L46 180 L49 118 L51 118 L54 180 L64 180 L67 112 L68 52 L70 52 L76 99 L83 98 L79 45 Q78 37 72 35 L56 31 L56 26" />
+          )}
+        </svg>
+  );
 }
 
 function Pose({ side, label }: { side: boolean; label: string }) {
