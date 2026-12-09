@@ -44,7 +44,7 @@ test("Home offers the name inside the collar, with its photo and price", async (
   await expect(s.getByRole("heading", { level: 2, name: "اسمك داخل الياقة." })).toBeVisible();
   await expect(s).toContainText("بـ 25 ريال");
   await expect(s.getByRole("img")).toBeVisible();
-  await expect(s.getByRole("link", { name: "ابدأ ثوبك" })).toHaveAttribute("href", "/ar/order");
+  await expect(s.getByRole("link", { name: "فصّل ثوبك" })).toHaveAttribute("href", "/ar/order");
   // Photos come through the image optimiser at quality 90.
   const src = await page.locator("#collar img").getAttribute("src");
   expect(src).toContain("q=90");

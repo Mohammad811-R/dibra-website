@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Dibra · A Najdi tailoring house",
-    "description": "Thobes cut in Najd for you, your father and your sons. We keep every measure in the family book and renew it before Eid."
+    "description": "Our thobes are tailored in Najd, for you, your father and your sons."
   },
   "common": {
     "brand": "DIBRA",
@@ -35,8 +35,8 @@
     "line1": "You look after everyone.",
     "line2": "We look after your thobe.",
     "other": "تدبّر أمور الكل… وحنا ندبّر ثوبك",
-    "body": "Thobes cut in Najd for you, your father and your sons. We keep every measure in the family book and renew it before Eid, so each thobe fits on the day.",
-    "primary": "Begin your thobe",
+    "body": "Our thobes are tailored in Najd, for you, your father and your sons.",
+    "primary": "Tailor your thobe",
     "secondary": "See the six cuts",
     "facts": "From SAR 450 · Your measure by AI, from your phone · Sewn in our Riyadh workshop",
     "imageAlt": "A father and his young son in white thobes walking hand in hand through a Najdi mud-brick alley"
@@ -88,7 +88,7 @@
         "body": "See it measured, cut and sewn, then delivered to your door."
       }
     ],
-    "primary": "Begin your thobe",
+    "primary": "Tailor your thobe",
     "secondary": "Or have a tailor come to you"
   },
   "scan": {
@@ -151,7 +151,7 @@
     "title": "Your name, inside the collar.",
     "body": "We embroider your name in Arabic inside the collar, where only you will see it. Write it when you choose your details, for SAR {price}.",
     "note": "For your father and your sons too: each thobe carries its own name.",
-    "cta": "Begin your thobe",
+    "cta": "Tailor your thobe",
     "imageAlt": "The name Faisal embroidered in Arabic inside the collar of a white thobe"
   },
   "door": {
@@ -166,10 +166,10 @@
     "line1": "You look after everyone.",
     "line2": "We look after your thobe.",
     "other": "تدبّر أمور الكل… وحنا ندبّر ثوبك",
-    "cta": "Begin your thobe"
+    "cta": "Tailor your thobe"
   },
   "footer": {
-    "about": "Thobes cut in Najd, for you, your father and your sons.",
+    "about": "Our thobes are tailored in Najd, for you, your father and your sons.",
     "cuts": "The cuts",
     "order": "Order",
     "orderLinks": {
@@ -207,7 +207,7 @@
     "change": "Change",
     "tailorNote": "Every measure is checked by our master tailor before any cloth is cut. If something looks unusual, he calls you.",
     "facts": "From SAR 450 · Your measure by AI, from your phone · Sewn in our Riyadh workshop",
-    "cta": "Begin your thobe"
+    "cta": "Tailor your thobe"
   },
   "order": {
     "back": "Back",
@@ -533,7 +533,7 @@
     "vat": "Prices include VAT.",
     "checkout": "Checkout",
     "empty": "Your bag is empty.",
-    "emptyCta": "Begin your thobe",
+    "emptyCta": "Tailor your thobe",
     "price": "SAR {price}"
   },
   "checkout": {
@@ -626,7 +626,7 @@
     },
     "tailor": "Speak to the tailor",
     "none": "You have no order in the workshop yet.",
-    "noneCta": "Begin your thobe"
+    "noneCta": "Tailor your thobe"
   },
   "clothPage": {
     "metaTitle": "The cloth",
@@ -647,7 +647,7 @@
     },
     "bandTitle": "Choose the cut and the cloth",
     "bandBody": "Six cuts, a library of cloth, and the small details: the collar, the buttons, the cuffs.",
-    "begin": "Begin your thobe",
+    "begin": "Tailor your thobe",
     "seeCuts": "See the six cuts",
     "detailAlt": "{name} cloth, detail {n}"
   },
@@ -714,7 +714,7 @@
     "p1": "In Najd, the dibra is the man who looks after everyone: his father, his sons, the house. Dibra is a tailoring house made for him.",
     "p2": "We cut each thobe to his measure, and we keep that measure in the family book, so the next thobe, and his son’s, begins where the last one ended.",
     "p3": "Every measure is checked by our master tailor before any cloth is cut. Every thobe is sewn in our Riyadh workshop.",
-    "cta": "Begin your thobe"
+    "cta": "Tailor your thobe"
   },
   "privacyPage": {
     "metaTitle": "Privacy",
@@ -791,7 +791,7 @@
         "q": "Can you put my name on the thobe?",
         "a": "Yes. We embroider your name in Arabic inside the collar, where only you will see it, for SAR 25. Write it at the details step when you order.",
         "link": "order",
-        "linkText": "Begin your thobe"
+        "linkText": "Tailor your thobe"
       },
       {
         "q": "When will it reach me?",

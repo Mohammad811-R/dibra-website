@@ -6,7 +6,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Dibra · A Najdi tailoring house",
     short_name: "Dibra",
-    description: "Thobes cut in Najd for you, your father and your sons.",
+    description: "Our thobes are tailored in Najd, for you, your father and your sons.",
     start_url: "/en",
     scope: "/",
     display: "standalone",
