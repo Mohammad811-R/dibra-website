@@ -4,6 +4,7 @@ import { routes } from "@/lib/routes";
 import { Logo } from "@/components/brand/Logo";
 import { IconBag, IconUser } from "@/components/brand/Icons";
 import { LocaleSwitch } from "./LocaleSwitch";
+import { MobileMenu } from "./MobileMenu";
 
 const iconBtn = { display: "flex", alignItems: "center", justifyContent: "center", width: 44, height: 44, color: "var(--kohl)" } as const;
 
@@ -16,11 +17,14 @@ export function Header({ current }: { current?: NavKey } = {}) {
   const other = locale === "ar" ? "en" : "ar";
   const cur = (k: NavKey) => (current === k ? { "aria-current": "page" as const, style: { textDecoration: "underline", textUnderlineOffset: 6 } } : {});
   return (
-    <header style={{ background: "var(--tin)", borderBottom: "1px solid var(--line)" }}>
+    <header style={{ position: "relative", zIndex: 30, background: "var(--tin)", borderBottom: "1px solid var(--line)" }}>
       <div className="wc" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 24, height: 84 }}>
-        <Link href={routes.home} aria-label={c("homeLabel")} style={{ textDecoration: "none" }}>
-          <Logo locale={locale} />
-        </Link>
+        <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
+          <MobileMenu />
+          <Link href={routes.home} aria-label={c("homeLabel")} style={{ textDecoration: "none" }}>
+            <Logo locale={locale} />
+          </Link>
+        </div>
         <nav className="w-nav" aria-label={c("mainNav")} style={{ display: "flex", alignItems: "center", gap: 34 }}>
           <Link className="wnav" href={routes.cuts} {...cur("thobes")}>{t("thobes")}</Link>
           <Link className="wnav" href={routes.cloth} {...cur("cloth")}>{t("cloth")}</Link>

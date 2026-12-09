@@ -101,9 +101,13 @@ html[lang="ar"] .lbl { font-size: 13px; }
 html[lang="ar"] .wlink { font-size: 14.5px; }
 html[lang="ar"] .wbtn, html[lang="ar"] .wbtn2 { font-size: 15px; }
 
+/* The menu button only shows where the inline links are hidden. */
+.w-menu { display: none; }
+
 /* Responsive: collapses at 980px and 600px */
 @media (max-width: 980px) {
   .w-nav { display: none !important; }
+  .w-menu { display: block; }
   .w-split { grid-template-columns: minmax(0, 1fr) !important; gap: 36px !important; }
   .w-heroL { padding-bottom: 0 !important; }
   .w-g3 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
