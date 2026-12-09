@@ -21,7 +21,6 @@ export default async function ReturnsPage({ params }: Props) {
       <p className="s">{t("updated")}</p>
       <p className="wp">{t("intro")}</p>
       <PolicySections sections={t.raw("sections") as Section[]} />
-      <p className="s" style={{ fontSize: 13 }}>{t("note")}</p>
     </SimplePage>
   );
 }
