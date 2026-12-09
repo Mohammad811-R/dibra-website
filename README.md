@@ -21,7 +21,7 @@ Deployed on Vercel from `main`: every push redeploys.
 - `src/domain` is plain TypeScript with no React: order states, pricing, details, measure renewal. Tested in `src/domain/order/order.test.ts`.
 - `src/data` holds the catalogue behind small repo interfaces (`ModelsRepo`, `FabricsRepo`). The mock adapters in `src/data/mock` can be swapped for a real backend without touching pages.
 - `src/state/orderStore.ts` keeps the order draft, the bag and placed orders in the browser (Zustand, persisted).
-- The order steps show real photos of a tailored thobe (front, side, back) coloured in the chosen cloth. `src/components/order/PhotoThobe.tsx` is the card; `photoTint.ts` recolours the white thobe per pixel and keeps the photo's own light and shade. The photos are `public/img/thobe/*-v2.webp` (cut out from the approved Canva images; rename on every change because the service worker caches `/img/`).
+- The order steps show a smooth 360° turn: 32 photos of one thobe (every 11.25°), coloured in the chosen cloth. `src/components/order/SpinThobe.tsx` is the viewer (drag with inertia, arrows, chips, arrow keys); `photoTint.ts` recolours the white thobe per pixel and keeps the photo's light and shade. The frames are `public/img/spin/f00..f31.webp`, cut out of the design thread's spin photos with U2-Net (`/mnt/project-files/dibra-site/photo3d/spin_cut.py`; the model comes from the rembg GitHub releases). Rename the frames when they change: the service worker caches `/img/`.
 - Brand tokens (colours, type) are CSS variables at the top of `src/app/globals.css`.
 
 ## Pages

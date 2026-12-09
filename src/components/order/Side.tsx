@@ -6,7 +6,7 @@ import type { Cloth, ClothSwatch, Cut, Locale } from "@/domain/catalog/types";
 import { lookFor } from "@/domain/order/look";
 import { summaryKeys } from "@/domain/order/details";
 import { useOrder } from "@/state/orderStore";
-import PhotoThobe from "./PhotoThobe";
+import SpinThobe from "./SpinThobe";
 
 export function SidePhoto({ src, alt, position = "50% 50%" }: { src: string; alt: string; position?: string }) {
   return (
@@ -57,8 +57,8 @@ export function PreviewCard({ cuts, cloths, swatches }: { cuts: Cut[]; cloths: C
   return (
     <div id="t3d" style={{ display: "flex", flexDirection: "column", overflow: "hidden", border: "1px solid var(--line)", background: "var(--juss)" }}>
       <div style={{ padding: "18px 20px", background: "radial-gradient(120% 75% at 50% 34%, #FFFDF8 0%, #F6EFE3 52%, #EADFCB 100%)" }}>
-        <PhotoThobe
-          look={{ base: look.base, mat: look.mat, pocket: details.pocket }}
+        <SpinThobe
+          look={{ base: look.base, mat: look.mat }}
           rtl={locale === "ar"}
           labels={{ canvas: t("canvasLabel"), turnLeft: t("turnLeft"), turnRight: t("turnRight"), view: t("view"), front: t("front"), side: t("side"), back: t("back"), dragHint: t("dragHint") }}
           header={
