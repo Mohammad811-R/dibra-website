@@ -5,23 +5,56 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { shadeOf, tint, type Shade } from "./photoTint";
 
-export const THOBE_PHOTOS = { f: "/img/thobe/front-v2.webp", s: "/img/thobe/side-v2.webp", b: "/img/thobe/back-v2.webp" } as const;
-type Img = keyof typeof THOBE_PHOTOS;
+type Img = "f" | "s" | "b";
+export type Pocket = "none" | "square" | "pointed" | "hidden";
+/** The photo for a view. The chest pocket is part of the photo, so each pocket choice has its own (the back has none). */
+export function photoSrc(img: Img, pocket: Pocket): string {
+  const p = pocket === "hidden" ? "none" : pocket;
+  if (img === "b") return "/img/thobe/back-v2.webp";
+  if (img === "s") return p === "none" ? "/img/thobe/side-none-v2.webp" : "/img/thobe/side-v2.webp";
+  return p === "none" ? "/img/thobe/front-none-v2.webp" : p === "pointed" ? "/img/thobe/front-pointed-v2.webp" : "/img/thobe/front-v2.webp";
+}
+const VIEWS: Img[] = ["f", "s", "b"];
 const RING: { img: Img; flip: boolean }[] = [{ img: "f", flip: false }, { img: "s", flip: false }, { img: "b", flip: false }, { img: "s", flip: true }];
 const CHIP_AT: Record<Img, number> = { f: 0, s: 1, b: 2 };
 
 type Labels = { canvas: string; turnLeft: string; turnRight: string; view: string; front: string; side: string; back: string; dragHint: string };
-export type PhotoLook = { base: string; mat?: string };
+export type PhotoLook = { base: string; mat?: string; pocket?: Pocket };
 type Props = { look: PhotoLook; labels: Labels; rtl?: boolean; header?: ReactNode };
 type Loaded = { px: Uint8ClampedArray; shade: Shade; w: number; h: number };
 
 const STEP_PX = 56; // drag distance for one quarter turn
+const cache = new Map<string, Promise<Loaded | null>>(); // decoded photos, shared by every card on the page
+
+function loadPhoto(src: string): Promise<Loaded | null> {
+  let hit = cache.get(src);
+  if (!hit) {
+    hit = new Promise<Loaded | null>((done) => {
+      const im = new Image();
+      im.decoding = "async";
+      im.onload = () => {
+        const c = document.createElement("canvas");
+        c.width = im.naturalWidth; c.height = im.naturalHeight;
+        const ctx = c.getContext("2d", { willReadFrequently: true });
+        if (!ctx) return done(null);
+        ctx.drawImage(im, 0, 0);
+        const px = ctx.getImageData(0, 0, c.width, c.height).data;
+        done({ px, shade: shadeOf(px), w: c.width, h: c.height });
+      };
+      im.onerror = () => done(null);
+      im.src = src;
+    });
+    cache.set(src, hit);
+  }
+  return hit;
+}
 
 export default function PhotoThobe({ look, labels: L, rtl, header }: Props) {
   const [at, setAt] = useState(0);
-  const [ready, setReady] = useState(false);
-  const [paintedView, setPaintedView] = useState<Img | null>(null);
-  const loaded = useRef<Partial<Record<Img, Loaded>>>({});
+  const [version, setVersion] = useState(0); // bumps when photos finish loading
+  const [stamps, setStamps] = useState<Partial<Record<Img, string>>>({}); // what each canvas currently shows
+  const pocket = look.pocket ?? "square";
+  const loaded = useRef<Record<string, Loaded>>({});
   const canvases = useRef<Partial<Record<Img, HTMLCanvasElement | null>>>({});
   const drag = useRef<{ x: number; moved: number } | null>(null);
 
@@ -29,56 +62,41 @@ export default function PhotoThobe({ look, labels: L, rtl, header }: Props) {
   const painted = useRef<Partial<Record<Img, string>>>({});
   const key = `${look.base}|${look.mat ?? ""}`;
   const paintView = useCallback((k: Img) => {
-    const d = loaded.current[k];
+    const src = photoSrc(k, pocket);
+    const d = loaded.current[src];
     const cv = canvases.current[k];
-    if (!d || !cv || painted.current[k] === key) return;
+    const stamp = `${src}|${key}`;
+    if (!d || !cv || painted.current[k] === stamp) return;
     if (cv.width !== d.w) { cv.width = d.w; cv.height = d.h; }
     const ctx = cv.getContext("2d");
     if (!ctx) return;
     const out = ctx.createImageData(d.w, d.h);
     tint(d.px, d.shade, out.data, look.base, look.mat);
     ctx.putImageData(out, 0, 0);
-    painted.current[k] = key;
-    setPaintedView(k);
-  }, [key, look.base, look.mat]);
+    painted.current[k] = stamp;
+    setStamps((o) => ({ ...o, [k]: stamp }));
+  }, [key, look.base, look.mat, pocket]);
   const seen = RING[at].img;
 
-  // Load the three photos once and read their pixels.
+  // Load the photos for the chosen pocket (the one on screen first) and read their pixels.
   useEffect(() => {
     let live = true;
-    Promise.all(
-      (Object.keys(THOBE_PHOTOS) as Img[]).map(
-        (k) =>
-          new Promise<void>((done) => {
-            const im = new Image();
-            im.decoding = "async";
-            im.onload = () => {
-              const c = document.createElement("canvas");
-              c.width = im.naturalWidth; c.height = im.naturalHeight;
-              const ctx = c.getContext("2d", { willReadFrequently: true });
-              if (ctx) {
-                ctx.drawImage(im, 0, 0);
-                const px = ctx.getImageData(0, 0, c.width, c.height).data;
-                loaded.current[k] = { px, shade: shadeOf(px), w: c.width, h: c.height };
-              }
-              done();
-            };
-            im.onerror = () => done();
-            im.src = THOBE_PHOTOS[k];
-          }),
-      ),
-    ).then(() => { if (live) setReady(true); });
+    const order = [seen, ...VIEWS.filter((k) => k !== seen)];
+    order.forEach((k) => {
+      const src = photoSrc(k, pocket);
+      if (loaded.current[src]) return;
+      loadPhoto(src).then((d) => { if (d && live) { loaded.current[src] = d; setVersion((v) => v + 1); } });
+    });
     return () => { live = false; };
-  }, []);
+  }, [pocket, seen]);
 
   useEffect(() => {
-    if (!ready) return;
     paintView(seen);
-    const rest = (Object.keys(THOBE_PHOTOS) as Img[]).filter((k) => k !== seen);
+    const rest = VIEWS.filter((k) => k !== seen);
     const idle = (window as unknown as { requestIdleCallback?: (f: () => void) => number }).requestIdleCallback;
     const t = window.setTimeout(() => rest.forEach((k) => (idle ? idle(() => paintView(k)) : paintView(k))), 250);
     return () => window.clearTimeout(t);
-  }, [ready, paintView, seen]);
+  }, [version, paintView, seen]);
 
   const go = (k: number) => setAt((a) => (a + k + 4) % 4);
   const view = RING[at];
@@ -107,13 +125,13 @@ export default function PhotoThobe({ look, labels: L, rtl, header }: Props) {
         <div aria-hidden="true" style={{ position: "absolute", left: "22%", right: "22%", bottom: "5.2%", height: "3%", borderRadius: "50%", background: "radial-gradient(closest-side, rgba(60,44,28,.28), rgba(60,44,28,0))" }} />
         {/* The plain photo shows at once (fast first paint); the tinted canvas fades in over it. */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={THOBE_PHOTOS[view.img]} alt="" aria-hidden="true" fetchPriority="high" decoding="async" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "contain", transform: view.flip ? "scaleX(-1)" : "none", opacity: paintedView === view.img && ready ? 0 : 1, transition: "opacity .28s ease" }} />
-        {(Object.keys(THOBE_PHOTOS) as Img[]).map((k) => (
+        <img src={photoSrc(view.img, pocket)} alt="" aria-hidden="true" fetchPriority="high" decoding="async" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "contain", transform: view.flip ? "scaleX(-1)" : "none", opacity: stamps[view.img] === `${photoSrc(view.img, pocket)}|${key}` ? 0 : 1, transition: "opacity .28s ease" }} />
+        {VIEWS.map((k) => (
           <canvas
             key={k}
             ref={(el) => { canvases.current[k] = el; }}
             data-view={k}
-            style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "contain", opacity: ready && view.img === k ? 1 : 0, transform: view.img === k && view.flip ? "scaleX(-1)" : "none", transition: "opacity .28s ease" }}
+            style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "contain", opacity: view.img === k && stamps[k] === `${photoSrc(k, pocket)}|${key}` ? 1 : 0, transform: view.img === k && view.flip ? "scaleX(-1)" : "none", transition: "opacity .28s ease" }}
           />
         ))}
       </div>
