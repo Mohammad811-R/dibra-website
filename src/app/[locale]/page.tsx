@@ -21,7 +21,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     name: locale === "ar" ? "دِبرة" : "Dibra",
     description: locale === "ar" ? "دار خياطة نجدية: ثياب مفصّلة على مقاسك ومقاس عيلتك." : "A Najdi tailoring house: thobes made to your measure and your family's.",
     url: `${SITE_URL}/${locale}`,
-    image: `${SITE_URL}/og.jpg`,
+    image: `${SITE_URL}/og-v2.jpg`,
     email: CONTACT_EMAIL,
     telephone: `+${WHATSAPP_NUMBER}`,
     areaServed: "SA",
