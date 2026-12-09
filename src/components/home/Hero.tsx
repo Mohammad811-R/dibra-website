@@ -47,7 +47,7 @@ export function Hero() {
         </div>
       </div>
       <div style={{ position: "absolute", insetInline: 0, bottom: -1, zIndex: 3 }}>
-        <Merlons id="hero" color="var(--juss)" />
+        <Merlons id="hero" color="var(--tin)" />
       </div>
     </section>
   );

@@ -44,7 +44,8 @@ export function HowItWorks() {
   const t = useTranslations("how");
   const steps = t.raw("steps") as { title: string; body: string }[];
   return (
-    <section id="how" className="on-dark" style={{ background: "var(--sidr-d)" }}>
+    <section id="how" className="on-dark" style={{ background: "var(--kohl)" }}>
+      <Merlons id="how" color="var(--tin)" />
       <div className="wc" style={{ paddingTop: 96, paddingBottom: 96 }}>
         <div style={{ ...col, gap: 16, maxWidth: 640, marginBottom: 48 }}>
           <p className="wl">{t("eyebrow")}</p>
@@ -217,6 +218,7 @@ export function CollarSection() {
   const t = useTranslations("collar");
   return (
     <section id="collar" className="on-dark" style={{ background: "var(--kohl)" }}>
+      <Merlons id="collar" color="var(--tin)" />
       <div className="wc" style={{ paddingTop: 96, paddingBottom: 96 }}>
         <div className="w-split" style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr) minmax(0,1fr)", gap: 72, alignItems: "center" }}>
           <div style={{ ...col, gap: 22 }}>
@@ -236,7 +238,7 @@ export function CollarSection() {
 export function DoorSection() {
   const t = useTranslations("door");
   return (
-    <section id="door" style={{ background: "var(--juss)", borderTop: "1px solid var(--line)" }}>
+    <section id="door" style={{ background: "var(--tin)" }}>
       <div className="wc">
         <div className="w-split" style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr) minmax(0,1fr)", gap: 72, alignItems: "center" }}>
           <Image quality={90} src="/img/photo-tailor2-hd.jpg" alt={t("imageAlt")} width={1000} height={1040} sizes="(max-width: 980px) 100vw, 560px" style={{ display: "block", width: "100%", height: 520, objectFit: "cover" }} />
