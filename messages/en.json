@@ -268,9 +268,9 @@
       "continue": "Continue"
     },
     "preview": {
-      "label": "3D preview",
+      "label": "Your thobe",
       "deg": "360°",
-      "canvasLabel": "Your thobe in 3D. Drag to turn it.",
+      "canvasLabel": "Photos of your thobe in your cloth. Drag to turn it.",
       "turnLeft": "Turn left",
       "turnRight": "Turn right",
       "view": "View",
