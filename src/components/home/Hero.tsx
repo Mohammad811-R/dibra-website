@@ -1,8 +1,9 @@
-import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { routes } from "@/lib/routes";
 import { Merlons } from "@/components/brand/Merlons";
+import { FILM } from "@/lib/film";
+import { BrandFilm } from "./BrandFilm";
 
 export function Eyebrow({ children, color }: { children: React.ReactNode; color?: string }) {
   return (
@@ -14,47 +15,40 @@ export function Eyebrow({ children, color }: { children: React.ReactNode; color?
 }
 
 /** The tagline in the other language, set in that language's heading face. */
-export function OtherTagline({ text, size }: { text: string; size: number }) {
+export function OtherTagline({ text, size, color = "var(--sidr-d)" }: { text: string; size: number; color?: string }) {
   const locale = useLocale();
   return locale === "ar" ? (
-    <p className="f-en-head" lang="en" dir="ltr" style={{ margin: 0, fontSize: size - 4, lineHeight: 1.4, color: "var(--sidr-d)", textAlign: "right" }}>{text}</p>
+    <p className="f-en-head" lang="en" dir="ltr" style={{ margin: 0, fontSize: size - 4, lineHeight: 1.4, color, textAlign: "right" }}>{text}</p>
   ) : (
-    <p className="f-ar-head" lang="ar" dir="rtl" style={{ margin: 0, fontSize: size, lineHeight: 1.5, color: "var(--sidr-d)", textAlign: "left" }}>{text}</p>
+    <p className="f-ar-head" lang="ar" dir="rtl" style={{ margin: 0, fontSize: size, lineHeight: 1.5, color, textAlign: "left" }}>{text}</p>
   );
 }
 
 export function Hero() {
   const t = useTranslations("hero");
+  const f = useTranslations("scan");
   return (
-    <section id="top" style={{ background: "var(--tin)" }}>
-      <div className="wc" style={{ paddingTop: 72 }}>
-        <div className="w-split" style={{ display: "grid", gridTemplateColumns: "minmax(0,1.04fr) minmax(0,1fr)", gap: 72, alignItems: "end" }}>
-          <div className="w-heroL" style={{ display: "flex", flexDirection: "column", gap: 26, paddingBottom: 72 }}>
-            <Eyebrow>{t("eyebrow")}</Eyebrow>
-            <h1 className="wh1">{t("line1")}<br />{t("line2")}</h1>
-            <OtherTagline text={t("other")} size={30} />
-            <p className="wp" style={{ maxWidth: 520 }}>{t("body")}</p>
+    <section id="top" className="fh" style={{ position: "relative", background: "var(--kohl)", overflow: "hidden" }}>
+      {/* Soft, blurred still of the film behind everything, so the dark band carries its colour. */}
+      <div aria-hidden="true" className="fh-glow" style={{ position: "absolute", inset: -60, backgroundImage: `url(${FILM.poster})`, backgroundSize: "cover", backgroundPosition: "center", filter: "blur(48px) brightness(.38) saturate(.8)" }} />
+      <div className="wc fh-in" style={{ position: "relative" }}>
+        <div className="fh-grid">
+          <div className="fh-text">
+            <Eyebrow color="var(--on-kohl-2)">{t("eyebrow")}</Eyebrow>
+            <h1 className="wh1" style={{ color: "var(--juss)" }}>{t("line1")}<br />{t("line2")}</h1>
+            <OtherTagline text={t("other")} size={30} color="var(--on-kohl-2)" />
+            <p className="wp" style={{ maxWidth: 520, color: "var(--on-kohl)" }}>{t("body")}</p>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 14, paddingTop: 6 }}>
-              <Link className="wbtn" href={routes.order}>{t("primary")}</Link>
-              <a className="wbtn2" href="#cuts">{t("secondary")}</a>
+              <Link className="wbtn lt" href={routes.order}>{t("primary")}</Link>
+              <a className="wbtn2 dk" href="#cuts">{t("secondary")}</a>
             </div>
-            <p className="wps" style={{ paddingTop: 4 }}>{t("facts")}</p>
+            <p className="wps" style={{ paddingTop: 4, color: "var(--on-kohl)" }}>{t("facts")}</p>
           </div>
-          <div style={{ position: "relative" }}>
-            <Image quality={90}
-              src="/img/photo-hero-hd.jpg"
-              alt={t("imageAlt")}
-              width={1200}
-              height={1280}
-              priority
-              sizes="(max-width: 980px) 100vw, 560px"
-              style={{ display: "block", width: "100%", height: 640, objectFit: "cover", objectPosition: "50% 70%" }}
-            />
-            <div style={{ position: "absolute", insetInline: 0, bottom: -1 }}>
-              <Merlons id="hero" color="var(--juss)" />
-            </div>
-          </div>
+          <BrandFilm className="fh-film" label={f("videoLabel")} soundOn={f("soundOn")} soundOff={f("soundOff")} />
         </div>
+      </div>
+      <div style={{ position: "absolute", insetInline: 0, bottom: -1, zIndex: 3 }}>
+        <Merlons id="hero" color="var(--juss)" />
       </div>
     </section>
   );

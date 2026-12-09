@@ -9,7 +9,6 @@ import { Merlons } from "@/components/brand/Merlons";
 import { IconNeedle } from "@/components/brand/Icons";
 import type { ClothSwatch, Cut, Locale } from "@/domain/catalog/types";
 import { CutCard } from "./CutCard";
-import { BrandFilm } from "./BrandFilm";
 import { Eyebrow, OtherTagline } from "./Hero";
 
 const col = { display: "flex", flexDirection: "column" } as const;
@@ -93,6 +92,28 @@ export function Figure({ side, stroke = "#F8F4EC", width = 104 }: { side: boolea
   );
 }
 
+function Pose({ side, label }: { side: boolean; label: string }) {
+  return (
+    <span style={{ ...col, alignItems: "center", gap: 12, opacity: 0.85 }}>
+      <span style={{ position: "relative", display: "inline-flex", padding: 14 }}>
+        <svg aria-hidden="true" viewBox="0 0 100 190" width="104" height="197" fill="none" stroke="#F8F4EC" strokeWidth="1.3" strokeDasharray="3 3" strokeLinejoin="round" style={{ display: "block" }}>
+          <circle cx="50" cy="16" r="10" />
+          {side ? (
+            <>
+              <path d="M46 26 L45 32 Q36 36 37 50 L38 112 L40 180 L52 180 L55 112 L57 60 Q60 40 56 32 L54 26" />
+              <path d="M44 40 L43 98 L50 99 L52 52" />
+            </>
+          ) : (
+            <path d="M44 26 L44 31 L28 35 Q22 37 21 45 L17 98 L24 99 L30 52 L32 52 L33 112 L36 180 L46 180 L49 118 L51 118 L54 180 L64 180 L67 112 L68 52 L70 52 L76 99 L83 98 L79 45 Q78 37 72 35 L56 31 L56 26" />
+          )}
+        </svg>
+        <Corner pos="ts" /><Corner pos="te" /><Corner pos="bs" /><Corner pos="be" />
+      </span>
+      <span className="lbl" style={{ color: "var(--line)" }}>{label}</span>
+    </span>
+  );
+}
+
 export function ScanSection() {
   const t = useTranslations("scan");
   const steps = t.raw("steps") as string[];
@@ -117,7 +138,13 @@ export function ScanSection() {
               <Link className="wbtn2" href={routes.measure}>{t("secondary")}</Link>
             </div>
           </div>
-          <BrandFilm label={t("videoLabel")} soundOn={t("soundOn")} soundOff={t("soundOff")} />
+          {/* Front and side poses, the two photos the scan takes. */}
+          <figure aria-label={`${t("front")} / ${t("side")}`} style={{ position: "relative", margin: 0, aspectRatio: "5 / 4", background: "var(--kohl)", overflow: "hidden" }}>
+            <span style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "space-around", padding: "0 8%" }}>
+              <Pose side={false} label={t("front")} />
+              <Pose side label={t("side")} />
+            </span>
+          </figure>
         </div>
       </div>
     </section>

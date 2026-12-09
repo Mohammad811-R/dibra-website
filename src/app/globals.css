@@ -187,3 +187,24 @@ html[dir="rtl"] .c-drawer[open] { animation-name: c-in-rtl; }
 .faq .faq-mark::after { transform: rotate(90deg); transition: transform .2s ease; }
 .faq details[open] .faq-mark::after { transform: rotate(0deg); }
 @media (prefers-reduced-motion: reduce) { .faq .faq-mark::after { transition: none; } }
+
+/* Film hero: text beside the vertical brand film on wide screens; on phones the film fills the screen and the text sits over it. */
+.wbtn2.dk { color: var(--juss); border-color: rgba(248,244,236,.55); }
+.wbtn2.dk:hover { color: var(--juss); background: rgba(248,244,236,.08); border-color: var(--juss); }
+.fh-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 80px; align-items: center; min-height: min(calc(100svh - 120px), 860px); }
+.fh-text { display: flex; flex-direction: column; gap: 26px; padding: 72px 0; }
+.fh-film { height: min(calc(100svh - 120px), 860px); max-height: 860px; aspect-ratio: 9 / 16; box-shadow: 0 30px 80px rgba(0,0,0,.45); }
+@media (max-width: 980px) {
+  .fh-in { padding: 0 !important; max-width: none !important; }
+  .fh-grid { display: block; min-height: 0; position: relative; }
+  .fh-film { position: relative; width: 100%; height: calc(100svh - 140px); min-height: 560px; max-height: none; aspect-ratio: auto; box-shadow: none; }
+  .fh-film::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(24,24,27,.05) 30%, rgba(24,24,27,.88) 78%, rgba(24,24,27,.96)); pointer-events: none; }
+  .fh-film .film-sound { top: 16px; bottom: auto !important; }
+  .fh-text { position: absolute; inset-inline: 0; bottom: 0; z-index: 2; padding: 0 24px 36px; gap: 16px; }
+  .fh-text > div:first-child { display: none !important; }
+}
+@media (max-width: 600px) {
+  .fh-text { padding: 0 20px 28px; }
+  .fh-text .wp { font-size: 15.5px; }
+  .fh-text .wps, .fh-text > .f-en-head, .fh-text > .f-ar-head { display: none; }
+}
