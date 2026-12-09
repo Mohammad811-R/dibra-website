@@ -8,12 +8,16 @@ import { shadeOf, tint, type Shade } from "./photoTint";
 export const SPIN_FRAMES = 32;
 export const spinSrc = (i: number) => `/img/spin/f${String(((i % SPIN_FRAMES) + SPIN_FRAMES) % SPIN_FRAMES).padStart(2, "0")}.webp`;
 const FRONT = 0, SIDE = 8, BACK = 16; // frame numbers of the three chips (side = the thobe's right side)
+const MARGIN = 0.15; // room each side of the canvas, for a wider fit
+const COLLAR_BAND = 0.05; // the collar's share of the thobe's height
+const COLLAR_SCALE: Record<string, number> = { round3: 0.86, round35: 1, round4: 1.14, band: 0.68 };
+const SHORTEN = 0.032, LONG_AT = 0.62; // "just above the ankle": a band this tall comes out at this height
 const PX_PER_FRAME = 9; // drag distance for one frame: a card width is about one full turn
 
 type Labels = { canvas: string; turnLeft: string; turnRight: string; view: string; front: string; side: string; back: string; dragHint: string };
-export type SpinLook = { base: string; mat?: string };
+export type SpinLook = { base: string; mat?: string; fit?: number; long?: boolean; collar?: string };
 type Props = { look: SpinLook; labels: Labels; rtl?: boolean; header?: ReactNode };
-type Frame = { px: Uint8ClampedArray; y: Float32Array; w: number; h: number };
+type Frame = { px: Uint8ClampedArray; y: Float32Array; w: number; h: number; top: number };
 
 const wrap = (n: number) => ((n % SPIN_FRAMES) + SPIN_FRAMES) % SPIN_FRAMES;
 const sharedFrames = new Map<number, Promise<Frame | null>>(); // decoded photos, shared by every card on the page
@@ -31,7 +35,9 @@ function loadFrame(i: number): Promise<Frame | null> {
         if (!ctx) return done(null);
         ctx.drawImage(im, 0, 0);
         const px = ctx.getImageData(0, 0, c.width, c.height).data;
-        done({ px, y: shadeOf(px).y, w: c.width, h: c.height });
+        let top = 0;
+        search: for (let r = 0; r < c.height; r++) for (let q = 0; q < c.width; q++) if (px[((r * c.width + q) << 2) + 3] > 40) { top = r; break search; }
+        done({ px, y: shadeOf(px).y, w: c.width, h: c.height, top });
       };
       im.onerror = () => done(null);
       im.src = spinSrc(i);
@@ -53,6 +59,7 @@ export default function SpinThobe({ look, labels: L, rtl, header }: Props) {
   const drag = useRef<{ x: number; pos: number; lastX: number; lastT: number; v: number } | null>(null);
   const colour = useRef({ base: look.base, mat: look.mat });
   const anim = useRef(0);
+  const geo = useRef({ fit: 1, long: false, collar: "round35" });
   const key = `${look.base}|${look.mat ?? ""}`;
   const cacheKey = useRef(key);
 
@@ -90,9 +97,24 @@ export default function SpinThobe({ look, labels: L, rtl, header }: Props) {
     const c = tintedFrame(i);
     const ctx = cv.getContext("2d");
     if (!c || !ctx) return;
-    if (cv.width !== c.width) { cv.width = c.width; cv.height = c.height; }
-    ctx.clearRect(0, 0, cv.width, cv.height);
-    ctx.drawImage(c, 0, 0);
+    // The cut, the width and the collar are drawn here, on the photo itself: a wider or closer fit stretches the
+    // thobe sideways, "just above the ankle" takes a band out of the plain cloth low on the body (the hem keeps
+    // its shape), and the collar height (3, 3.5, 4 cm, or the low Chinese band) stretches the collar band.
+    const { fit, long, collar } = geo.current;
+    const f = frames.current[i];
+    const W = c.width, H = c.height;
+    const cw = Math.round(W * (1 + 2 * MARGIN));
+    if (cv.width !== cw || cv.height !== H) { cv.width = cw; cv.height = H; }
+    ctx.clearRect(0, 0, cw, H);
+    const sx = 1 + (fit - 1) * 0.9;
+    const dw = W * sx, dx = (cw - dw) / 2;
+    const seg = (sy0: number, sy1: number, dy0: number, dy1: number) => { if (sy1 > sy0 && dy1 > dy0) ctx.drawImage(c, 0, sy0, W, sy1 - sy0, dx, dy0, dw, dy1 - dy0); };
+    const top = f.top, base = top + COLLAR_BAND * H;
+    const cs = COLLAR_SCALE[collar] ?? 1;
+    const cut = long ? SHORTEN * H : 0, yL = LONG_AT * H;
+    seg(top, base, base - (base - top) * cs, base);          // the collar band
+    seg(base, yL, base, yL);                                 // chest and body
+    seg(yL + cut, H, yL, H - cut);                           // below the cut: skirt and hem
     setView((v) => (v === i ? v : i));
   }, [tintedFrame]);
 
@@ -150,6 +172,11 @@ export default function SpinThobe({ look, labels: L, rtl, header }: Props) {
     }, 300);
     return () => window.clearTimeout(t);
   }, [key, look.base, look.mat, ready, request, tintedFrame]);
+
+  useEffect(() => {
+    geo.current = { fit: look.fit ?? 1, long: !!look.long, collar: look.collar ?? "round35" };
+    request();
+  }, [look.fit, look.long, look.collar, request]);
 
   useEffect(() => () => { if (raf.current) cancelAnimationFrame(raf.current); }, []);
 
@@ -235,7 +262,7 @@ export default function SpinThobe({ look, labels: L, rtl, header }: Props) {
         {/* The plain front photo shows at once (fast first paint); the coloured canvas fades in over it. */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={spinSrc(0)} alt="" aria-hidden="true" fetchPriority="high" decoding="async" draggable={false} style={{ position: "absolute", inset: "2% 0 5% 0", width: "100%", height: "93%", objectFit: "contain", opacity: ready ? 0 : 1, transition: "opacity .25s ease", pointerEvents: "none" }} />
-        <canvas ref={canvas} style={{ position: "absolute", inset: "2% 0 5% 0", width: "100%", height: "93%", objectFit: "contain", opacity: ready ? 1 : 0, transition: "opacity .25s ease" }} />
+        <canvas ref={canvas} style={{ position: "absolute", top: "2%", left: "-15%", width: "130%", height: "93%", objectFit: "contain", opacity: ready ? 1 : 0, transition: "opacity .25s ease" }} />
       </div>
       <div dir="ltr" style={{ display: "flex", alignItems: "center", gap: 8, marginTop: 8 }}>
         <button type="button" aria-label={L.turnLeft} onClick={() => step(-1)} style={btn}>{arrow("M15 5 L8 12 L15 19")}</button>
