@@ -207,3 +207,8 @@ html[dir="rtl"] .c-drawer[open] { animation-name: c-in-rtl; }
   .fh-text .wp { font-size: 15.5px; }
   .fh-text .wps, .fh-text > .f-en-head, .fh-text > .f-ar-head { display: none; }
 }
+
+/* Dark home bands (how it works, name in the collar, closing): light type on sidr or kohl. */
+.on-dark .wl { color: var(--on-kohl-2); }
+.on-dark .wh2, .on-dark .wh3, .on-dark .f-en-head { color: var(--juss); }
+.on-dark .wp, .on-dark .wps { color: var(--on-kohl); }
