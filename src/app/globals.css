@@ -13,6 +13,8 @@
   --ink-2: #3F3A33;
   --tin-hover: #E3D7C1;
   --sand: #DCCAA9;
+  --mud: #5B4331;
+  --mud-hover: #6C513C;
   --kohl-hover: #2B2B30;
   --on-kohl: #DCD3C2;
   --on-kohl-2: #CDBB9C;
@@ -72,8 +74,8 @@ a:hover { color: var(--sidr-d); }
 .wnav:hover { color: var(--sidr-d); text-decoration: underline; text-underline-offset: 6px; }
 
 /* Buttons (50px+ tall, sharp corners) */
-.wbtn { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; height: 52px; padding: 0 30px; background: var(--kohl); color: var(--juss); font-family: var(--f-body); font-weight: 500; font-size: 13px; letter-spacing: .22em; text-transform: uppercase; text-decoration: none; border: 0; cursor: pointer; white-space: nowrap; }
-.wbtn:hover { color: var(--juss); background: var(--kohl-hover); }
+.wbtn { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; height: 52px; padding: 0 30px; background: var(--mud); color: var(--juss); font-family: var(--f-body); font-weight: 500; font-size: 13px; letter-spacing: .22em; text-transform: uppercase; text-decoration: none; border: 0; cursor: pointer; white-space: nowrap; }
+.wbtn:hover { color: var(--juss); background: var(--mud-hover); }
 .wbtn.lt { background: var(--juss); color: var(--kohl); }
 .wbtn.lt:hover { background: var(--tin); color: var(--kohl); }
 .wbtn2 { display: inline-flex; align-items: center; justify-content: center; gap: 10px; box-sizing: border-box; height: 52px; padding: 0 28px; background: transparent; color: var(--kohl); font-family: var(--f-body); font-weight: 500; font-size: 14px; text-decoration: none; border: 1px solid var(--kohl); cursor: pointer; white-space: nowrap; }
