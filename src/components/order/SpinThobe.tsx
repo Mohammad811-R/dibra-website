@@ -106,6 +106,7 @@ export default function SpinThobe({ look, labels: L, rtl, header }: Props) {
     let live = true;
     const order = [0, 8, 16, 24, ...Array.from({ length: SPIN_FRAMES }, (_, i) => i).filter((i) => i % 8 !== 0)];
     let next = 0;
+    let later: () => void = () => {};
     const pump = () => {
       if (!live || next >= order.length) return;
       const i = order[next++];
@@ -123,10 +124,14 @@ export default function SpinThobe({ look, labels: L, rtl, header }: Props) {
           }
           request();
         }
-        pump();
+        if (next >= 4) later(); else pump();
       });
     };
-    for (let k = 0; k < 4; k++) pump();
+    // frame 0 and the quarter turns at once; the rest one by one while the phone is idle, so the page never stalls
+    const idle = (window as unknown as { requestIdleCallback?: (f: () => void) => number }).requestIdleCallback;
+    later = () => { if (!live) return; if (idle) idle(pump); else window.setTimeout(pump, 60); };
+    pump();
+    window.setTimeout(() => { for (let k = 0; k < 3; k++) pump(); }, 150);
     return () => { live = false; };
   }, [request]);
 

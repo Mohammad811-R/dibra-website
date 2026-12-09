@@ -8,10 +8,14 @@ for (let i = 0; i < 256; i++) {
   const c = i / 255;
   LIN[i] = c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
 }
-const toByte = (l: number) => {
-  const v = l <= 0 ? 0 : l >= 1 ? 1 : l <= 0.0031308 ? l * 12.92 : 1.055 * Math.pow(l, 1 / 2.4) - 0.055;
-  return Math.round(v * 255);
-};
+// linear light (0..1) to an sRGB byte through a lookup table, so tinting a frame needs no pow() per pixel
+const OUT = new Uint8Array(4097);
+for (let i = 0; i <= 4096; i++) {
+  const l = i / 4096;
+  const v = l <= 0.0031308 ? l * 12.92 : 1.055 * Math.pow(l, 1 / 2.4) - 0.055;
+  OUT[i] = Math.round(Math.min(1, Math.max(0, v)) * 255);
+}
+const toByte = (l: number) => OUT[l <= 0 ? 0 : l >= 1 ? 4096 : (l * 4096 + 0.5) | 0];
 
 export type Shade = { y: Float32Array; ref: number };
 
