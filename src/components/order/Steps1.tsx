@@ -28,7 +28,7 @@ export function ForWhomStep() {
     const cut = q.get("cut") as CutId | null;
     const collar = q.get("collar") as CollarTradition | null;
     const apply = () => {
-      if (cut && CUT_IDS.includes(cut)) useOrder.getState().set({ cut });
+      if (cut && CUT_IDS.includes(cut)) useOrder.getState().setCut(cut);
       if (collar && COLLAR_TRADITIONS.includes(collar)) useOrder.getState().setTradition(collar);
     };
     if (useOrder.persist.hasHydrated()) apply();

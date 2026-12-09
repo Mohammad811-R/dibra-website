@@ -25,7 +25,7 @@ export function CutStep({ cuts }: { cuts: Cut[] }) {
   const c = useTranslations("common");
   const locale = useLocale() as Locale;
   const other: Locale = locale === "ar" ? "en" : "ar";
-  const { cut, tradition, set, setTradition, forWhom } = useOrder();
+  const { cut, tradition, setCut, setTradition, forWhom } = useOrder();
   const summary = useDetailsSummary();
   return (
     <>
@@ -46,7 +46,7 @@ export function CutStep({ cuts }: { cuts: Cut[] }) {
         {cuts.map((x) => {
           const on = cut === x.id;
           return (
-            <button key={x.id} type="button" className="o-cut" aria-pressed={on} onClick={() => set({ cut: x.id })} style={{ position: "relative", border: on ? "1.5px solid var(--kohl)" : "1px solid var(--line)" }}>
+            <button key={x.id} type="button" className="o-cut" aria-pressed={on} onClick={() => setCut(x.id)} style={{ position: "relative", border: on ? "1.5px solid var(--kohl)" : "1px solid var(--line)" }}>
               <Image quality={90} src={x.image.src} alt={x.image.alt[locale]} width={640} height={360} sizes="(max-width: 600px) 100vw, 340px" style={{ display: "block", width: "100%", height: 180, objectFit: "cover", objectPosition: x.image.position ?? "50% 50%" }} />
               {on ? <Check /> : null}
               <span style={{ display: "flex", flexDirection: "column", gap: 8, padding: "18px 20px", flex: 1, boxSizing: "border-box" }}>

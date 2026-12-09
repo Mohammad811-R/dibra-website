@@ -6,24 +6,27 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from "react"
 import { shadeOf, tint, type Shade } from "./photoTint";
 
 export const SPIN_FRAMES = 32;
-export const spinSrc = (i: number) => `/img/spin/f${String(((i % SPIN_FRAMES) + SPIN_FRAMES) % SPIN_FRAMES).padStart(2, "0")}.webp`;
+export const DEFAULT_SET = "round-plain-none";
+export const spinSrc = (i: number, set: string = DEFAULT_SET) =>
+  `/img/spin/${set}/f${String(((i % SPIN_FRAMES) + SPIN_FRAMES) % SPIN_FRAMES).padStart(2, "0")}.webp`;
 const FRONT = 0, SIDE = 8, BACK = 16; // frame numbers of the three chips (side = the thobe's right side)
 const MARGIN = 0.15; // room each side of the canvas, for a wider fit
 const COLLAR_BAND = 0.05; // the collar's share of the thobe's height
-const COLLAR_SCALE: Record<string, number> = { round3: 0.86, round35: 1, round4: 1.14, band: 0.68 };
+const COLLAR_SCALE: Record<string, number> = { round3: 0.86, round35: 1, round4: 1.14 }; // only on the round-collar photo sets
 const SHORTEN = 0.032, LONG_AT = 0.62; // "just above the ankle": a band this tall comes out at this height
 const PX_PER_FRAME = 9; // drag distance for one frame: a card width is about one full turn
 
 type Labels = { canvas: string; turnLeft: string; turnRight: string; view: string; front: string; side: string; back: string; dragHint: string };
-export type SpinLook = { base: string; mat?: string; fit?: number; long?: boolean; collar?: string };
+export type SpinLook = { base: string; mat?: string; fit?: number; long?: boolean; collar?: string; set?: string };
 type Props = { look: SpinLook; labels: Labels; rtl?: boolean; header?: ReactNode };
 type Frame = { px: Uint8ClampedArray; y: Float32Array; w: number; h: number; top: number };
 
 const wrap = (n: number) => ((n % SPIN_FRAMES) + SPIN_FRAMES) % SPIN_FRAMES;
-const sharedFrames = new Map<number, Promise<Frame | null>>(); // decoded photos, shared by every card on the page
+const sharedFrames = new Map<string, Promise<Frame | null>>(); // decoded photos, shared by every card on the page
 
-function loadFrame(i: number): Promise<Frame | null> {
-  let hit = sharedFrames.get(i);
+function loadFrame(i: number, set: string): Promise<Frame | null> {
+  const id = `${set}:${i}`;
+  let hit = sharedFrames.get(id);
   if (!hit) {
     hit = new Promise<Frame | null>((done) => {
       const im = new Image();
@@ -40,9 +43,9 @@ function loadFrame(i: number): Promise<Frame | null> {
         done({ px, y: shadeOf(px).y, w: c.width, h: c.height, top });
       };
       im.onerror = () => done(null);
-      im.src = spinSrc(i);
+      im.src = spinSrc(i, set);
     });
-    sharedFrames.set(i, hit);
+    sharedFrames.set(id, hit);
   }
   return hit;
 }
@@ -60,6 +63,7 @@ export default function SpinThobe({ look, labels: L, rtl, header }: Props) {
   const colour = useRef({ base: look.base, mat: look.mat });
   const anim = useRef(0);
   const geo = useRef({ fit: 1, long: false, collar: "round35" });
+  const set = look.set ?? DEFAULT_SET;
   const key = `${look.base}|${look.mat ?? ""}`;
   const cacheKey = useRef(key);
 
@@ -110,13 +114,13 @@ export default function SpinThobe({ look, labels: L, rtl, header }: Props) {
     const dw = W * sx, dx = (cw - dw) / 2;
     const seg = (sy0: number, sy1: number, dy0: number, dy1: number) => { if (sy1 > sy0 && dy1 > dy0) ctx.drawImage(c, 0, sy0, W, sy1 - sy0, dx, dy0, dw, dy1 - dy0); };
     const top = f.top, base = top + COLLAR_BAND * H;
-    const cs = COLLAR_SCALE[collar] ?? 1;
+    const cs = set.startsWith("round-") ? COLLAR_SCALE[collar] ?? 1 : 1;
     const cut = long ? SHORTEN * H : 0, yL = LONG_AT * H;
     seg(top, base, base - (base - top) * cs, base);          // the collar band
     seg(base, yL, base, yL);                                 // chest and body
     seg(yL + cut, H, yL, H - cut);                           // below the cut: skirt and hem
     setView((v) => (v === i ? v : i));
-  }, [tintedFrame]);
+  }, [tintedFrame, set]);
 
   const request = useCallback(() => {
     if (raf.current) return;
@@ -126,13 +130,16 @@ export default function SpinThobe({ look, labels: L, rtl, header }: Props) {
   // Load frame 0 first, then the quarter turns, then the rest, a few at a time.
   useEffect(() => {
     let live = true;
-    const order = [0, 8, 16, 24, ...Array.from({ length: SPIN_FRAMES }, (_, i) => i).filter((i) => i % 8 !== 0)];
+    frames.current = {};
+    tinted.current.clear();
+    const here = wrap(Math.round(pos.current));
+    const order = [...new Set([0, here, 8, 16, 24, ...Array.from({ length: SPIN_FRAMES }, (_, i) => i)])];
     let next = 0;
     let later: () => void = () => {};
     const pump = () => {
       if (!live || next >= order.length) return;
       const i = order[next++];
-      loadFrame(i).then((f) => {
+      loadFrame(i, set).then((f) => {
         if (!live) return;
         if (f) {
           frames.current[i] = f;
@@ -146,7 +153,7 @@ export default function SpinThobe({ look, labels: L, rtl, header }: Props) {
           }
           request();
         }
-        if (next >= 4) later(); else pump();
+        if (next >= 5) later(); else pump();
       });
     };
     // frame 0 and the quarter turns at once; the rest one by one while the phone is idle, so the page never stalls
@@ -155,7 +162,7 @@ export default function SpinThobe({ look, labels: L, rtl, header }: Props) {
     pump();
     window.setTimeout(() => { for (let k = 0; k < 3; k++) pump(); }, 150);
     return () => { live = false; };
-  }, [request]);
+  }, [request, set]);
 
   // A new cloth: drop the coloured copies, paint the one on show, and colour the rest when the phone is idle.
   useEffect(() => {
@@ -261,7 +268,7 @@ export default function SpinThobe({ look, labels: L, rtl, header }: Props) {
         <div aria-hidden="true" style={{ position: "absolute", left: "24%", right: "24%", bottom: "2.2%", height: "3.2%", borderRadius: "50%", background: "radial-gradient(closest-side, rgba(60,44,28,.30), rgba(60,44,28,0))" }} />
         {/* The plain front photo shows at once (fast first paint); the coloured canvas fades in over it. */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={spinSrc(0)} alt="" aria-hidden="true" fetchPriority="high" decoding="async" draggable={false} style={{ position: "absolute", inset: "2% 0 5% 0", width: "100%", height: "93%", objectFit: "contain", opacity: ready ? 0 : 1, transition: "opacity .25s ease", pointerEvents: "none" }} />
+        <img src={spinSrc(0, set)} alt="" aria-hidden="true" fetchPriority="high" decoding="async" draggable={false} style={{ position: "absolute", inset: "2% 0 5% 0", width: "100%", height: "93%", objectFit: "contain", opacity: ready ? 0 : 1, transition: "opacity .25s ease", pointerEvents: "none" }} />
         <canvas ref={canvas} style={{ position: "absolute", top: "2%", left: "-15%", width: "130%", height: "93%", objectFit: "contain", opacity: ready ? 1 : 0, transition: "opacity .25s ease" }} />
       </div>
       <div dir="ltr" style={{ display: "flex", alignItems: "center", gap: 8, marginTop: 8 }}>

@@ -2,7 +2,7 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import type { ClothId, CollarTradition, CutId } from "@/domain/catalog/types";
-import { DEFAULT_DETAILS, detailsForTradition, type Details } from "@/domain/order/details";
+import { CUT_START, DEFAULT_DETAILS, startDetails, type Details } from "@/domain/order/details";
 import type { MeasureMethod, Relation } from "@/domain/order/measure";
 import type { BodyStats, ScanResult } from "@/domain/order/scan";
 import type { OrderState } from "@/domain/order/state";
@@ -69,6 +69,8 @@ interface OrderStore extends OrderDraft {
   editFromBag: (id: string) => void;
   placeOrder: (total: number) => PlacedOrder;
   set: (patch: Partial<OrderDraft>) => void;
+  /** Pick a model: it starts from its own collar, cuff, pocket and cloth. */
+  setCut: (cut: CutId) => void;
   setTradition: (t: CollarTradition) => void;
   setDetail: <K extends keyof Details>(key: K, value: Details[K]) => void;
   resetDetails: () => void;
@@ -80,9 +82,10 @@ export const useOrder = create<OrderStore>()(
     (set, get) => ({
       ...INITIAL_DRAFT,
       set: (patch) => set(patch),
-      setTradition: (t) => set({ tradition: t, details: { ...detailsForTradition(t), monogram: get().details.monogram } }),
+      setCut: (cut) => set({ cut, details: startDetails(cut, get().tradition, get().details.monogram), cloth: CUT_START[cut].cloth ?? get().cloth }),
+      setTradition: (t) => set({ tradition: t, details: startDetails(get().cut, t, get().details.monogram) }),
       setDetail: (key, value) => set({ details: { ...get().details, [key]: value } }),
-      resetDetails: () => set({ details: { ...detailsForTradition(get().tradition), monogram: "" } }),
+      resetDetails: () => set({ details: startDetails(get().cut, get().tradition) }),
       reset: () => set(INITIAL_DRAFT),
       bag: [],
       orders: [],

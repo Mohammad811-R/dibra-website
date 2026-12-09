@@ -1,4 +1,4 @@
-import type { CollarTradition } from "../catalog/types";
+import type { ClothId, CollarTradition, CutId } from "../catalog/types";
 
 /** The detail groups of a thobe, in the order the details step shows them. */
 export const DETAIL_GROUPS = {
@@ -59,3 +59,21 @@ export function summaryKeys(d: Details): { collar: string; front: string; cuff: 
 }
 
 export const MONOGRAM_PRICE = 25;
+
+/** What each model starts with, before the customer changes anything. The cut's own width and length come from CUT_FIT in look.ts. */
+export const CUT_START: Record<CutId, { details: Partial<Details>; cloth?: ClothId }> = {
+  majlis: { details: { collar: "round35", pocket: "square" } },
+  malka: { details: { collar: "square", cuff: "cufflink" }, cloth: "pearl-fine" },
+  eid: { details: {} },
+  jumuah: { details: { collar: "round3", pocket: "hidden" } },
+  dawam: { details: { pocket: "hidden" } },
+  barr: { details: {}, cloth: "mountain-wool" },
+};
+
+/** The details a new order starts with for this cut and collar tradition. A non-Saudi tradition keeps its own collar and cuff. */
+export function startDetails(cut: CutId, t: CollarTradition, monogram = ""): Details {
+  const base = detailsForTradition(t);
+  const own = CUT_START[cut].details;
+  const merged: Details = t === "saudi" ? { ...base, ...own } : { ...base, ...own, collar: base.collar, cuff: base.cuff };
+  return { ...merged, monogram };
+}
