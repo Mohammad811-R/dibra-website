@@ -44,7 +44,7 @@ export function HowItWorks() {
   const t = useTranslations("how");
   const steps = t.raw("steps") as { title: string; body: string }[];
   return (
-    <section id="how" className="on-dark" style={{ background: "var(--kohl)" }}>
+    <section id="how" style={{ background: "var(--sand)" }}>
       <Merlons id="how" color="var(--tin)" />
       <div className="wc" style={{ paddingTop: 96, paddingBottom: 96 }}>
         <div style={{ ...col, gap: 16, maxWidth: 640, marginBottom: 48 }}>
@@ -53,7 +53,7 @@ export function HowItWorks() {
         </div>
         <ol className="w-g4" style={{ display: "grid", gridTemplateColumns: "repeat(4,minmax(0,1fr))", gap: 32, listStyle: "none", margin: 0, padding: 0 }}>
           {steps.map((s, i) => (
-            <li key={i} style={{ ...col, gap: 14, paddingTop: 22, borderTop: "1.5px solid rgba(248,244,236,.55)" }}>
+            <li key={i} style={{ ...col, gap: 14, paddingTop: 22, borderTop: "1.5px solid var(--kohl)" }}>
               <span className="f-en-head" aria-hidden="true" style={{ fontSize: 46, lineHeight: 1 }}>{i + 1}</span>
               <span className="wh3" style={{ fontSize: 23 }}>{s.title}</span>
               <span className="wps">{s.body}</span>
@@ -61,8 +61,8 @@ export function HowItWorks() {
           ))}
         </ol>
         <div style={{ display: "flex", flexWrap: "wrap", gap: 14, marginTop: 48 }}>
-          <Link className="wbtn lt" href={routes.order}>{t("primary")}</Link>
-          <a className="wbtn2 dk" href="#door">{t("secondary")}</a>
+          <Link className="wbtn" href={routes.order}>{t("primary")}</Link>
+          <a className="wbtn2" href="#door">{t("secondary")}</a>
         </div>
       </div>
     </section>
@@ -97,7 +97,7 @@ function Pose({ side, label }: { side: boolean; label: string }) {
   return (
     <span style={{ ...col, alignItems: "center", gap: 12, opacity: 0.85 }}>
       <span style={{ position: "relative", display: "inline-flex", padding: 14 }}>
-        <svg aria-hidden="true" viewBox="0 0 100 190" width="104" height="197" fill="none" stroke="#F8F4EC" strokeWidth="1.3" strokeDasharray="3 3" strokeLinejoin="round" style={{ display: "block" }}>
+        <svg aria-hidden="true" viewBox="0 0 100 190" width="104" height="197" fill="none" stroke="#3F3A33" strokeWidth="1.3" strokeDasharray="3 3" strokeLinejoin="round" style={{ display: "block" }}>
           <circle cx="50" cy="16" r="10" />
           {side ? (
             <>
@@ -110,7 +110,7 @@ function Pose({ side, label }: { side: boolean; label: string }) {
         </svg>
         <Corner pos="ts" /><Corner pos="te" /><Corner pos="bs" /><Corner pos="be" />
       </span>
-      <span className="lbl" style={{ color: "var(--line)" }}>{label}</span>
+      <span className="lbl" style={{ color: "var(--muted)" }}>{label}</span>
     </span>
   );
 }
@@ -140,7 +140,7 @@ export function ScanSection() {
             </div>
           </div>
           {/* Front and side poses, the two photos the scan takes. */}
-          <figure aria-label={`${t("front")} / ${t("side")}`} style={{ position: "relative", margin: 0, aspectRatio: "5 / 4", background: "var(--kohl)", overflow: "hidden" }}>
+          <figure aria-label={`${t("front")} / ${t("side")}`} style={{ position: "relative", margin: 0, aspectRatio: "5 / 4", background: "var(--sand)", overflow: "hidden" }}>
             <span style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "space-around", padding: "0 8%" }}>
               <Pose side={false} label={t("front")} />
               <Pose side label={t("side")} />
@@ -156,16 +156,16 @@ export function FamilyBand() {
   const t = useTranslations("family");
   const people = t.raw("people") as { initial: string; name: string; relation: string; note: string; badge: string }[];
   return (
-    <section id="family" style={{ background: "var(--kohl)" }}>
+    <section id="family" style={{ background: "var(--sand)" }}>
       <Merlons id="fam" color="var(--tin)" />
       <div className="wc" style={{ paddingTop: 88, paddingBottom: 96 }}>
         <div className="w-split" style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr) minmax(0,1.02fr)", gap: 80, alignItems: "center" }}>
           <div style={{ ...col, gap: 24 }}>
-            <p className="wl" style={{ color: "#C9CCB4" }}>{t("eyebrow")}</p>
-            <h2 className="wh2" style={{ color: "var(--juss)" }}>{t("title")}</h2>
-            <p className="wp" style={{ color: "var(--on-kohl)", maxWidth: 480 }}>{t("body")}</p>
+            <p className="wl">{t("eyebrow")}</p>
+            <h2 className="wh2">{t("title")}</h2>
+            <p className="wp" style={{ maxWidth: 480 }}>{t("body")}</p>
             <div style={{ paddingTop: 8 }}>
-              <Link className="wbtn lt" href={routes.family}>{t("cta")}</Link>
+              <Link className="wbtn" href={routes.family}>{t("cta")}</Link>
             </div>
           </div>
           <ul style={{ background: "var(--juss)", padding: "8px 28px", margin: 0, listStyle: "none", boxSizing: "border-box" }}>
@@ -217,7 +217,7 @@ export function ClothStrip({ swatches, locale }: { swatches: ClothSwatch[]; loca
 export function CollarSection() {
   const t = useTranslations("collar");
   return (
-    <section id="collar" className="on-dark" style={{ background: "var(--kohl)" }}>
+    <section id="collar" style={{ background: "var(--sand)" }}>
       <Merlons id="collar" color="var(--tin)" />
       <div className="wc" style={{ paddingTop: 96, paddingBottom: 96 }}>
         <div className="w-split" style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr) minmax(0,1fr)", gap: 72, alignItems: "center" }}>
@@ -225,8 +225,8 @@ export function CollarSection() {
             <p className="wl">{t("eyebrow")}</p>
             <h2 className="wh2">{t("title")}</h2>
             <p className="wp" style={{ maxWidth: 480 }}>{t("body", { price: String(MONOGRAM_PRICE) })}</p>
-            <p className="wps" style={{ maxWidth: 480, padding: "18px 0", borderTop: "1px solid rgba(248,244,236,.18)", borderBottom: "1px solid rgba(248,244,236,.18)" }}>{t("note")}</p>
-            <div><Link className="wbtn lt" href={routes.order}>{t("cta")}</Link></div>
+            <p className="wps" style={{ maxWidth: 480, padding: "18px 0", borderTop: "1px solid var(--line)", borderBottom: "1px solid var(--line)" }}>{t("note")}</p>
+            <div><Link className="wbtn" href={routes.order}>{t("cta")}</Link></div>
           </div>
           <Image src={COLLAR_NAME_PHOTO.src} alt={t("imageAlt")} width={COLLAR_NAME_PHOTO.width} height={COLLAR_NAME_PHOTO.height} quality={90} sizes="(max-width: 980px) 100vw, 560px" style={{ display: "block", width: "100%", height: "auto", aspectRatio: "4 / 5", objectFit: "cover", objectPosition: "50% 30%" }} />
         </div>
@@ -260,24 +260,19 @@ export function DoorSection() {
 
 export function Closing() {
   const t = useTranslations("closing");
+  const h = useTranslations("hero");
   return (
-    <section className="on-dark" style={{ position: "relative", background: "var(--kohl)", overflow: "hidden" }}>
-      <Image src="/img/photo-hero-hd.jpg" alt="" aria-hidden="true" fill quality={85} sizes="100vw" style={{ objectFit: "cover", objectPosition: "50% 62%" }} />
-      <div aria-hidden="true" style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(24,24,27,.35) 0%, rgba(24,24,27,.62) 55%, rgba(24,24,27,.82) 100%)" }} />
-      <div className="wc" style={{ position: "relative", paddingTop: 150, paddingBottom: 130, ...col, alignItems: "center", gap: 22, textAlign: "center" }}>
-        <Mark size={56} color="var(--juss)" />
-        <h2 className="wh2" style={{ fontSize: "clamp(30px, 5vw, 50px)" }}>{t("line1")}<br />{t("line2")}</h2>
-        <div style={{ width: "100%" }}><CenteredOther text={t("other")} /></div>
-        <div style={{ paddingTop: 10 }}><Link className="wbtn lt" href={routes.order}>{t("cta")}</Link></div>
+    <section className="cl" style={{ position: "relative", background: "var(--tin)", overflow: "hidden" }}>
+      <div className="cl-img">
+        <Image src="/img/photo-hero-hd.jpg" alt={h("imageAlt")} fill quality={88} sizes="100vw" style={{ objectFit: "cover" }} />
+      </div>
+      <div className="cl-text" style={{ ...col, gap: 22 }}>
+        <Mark size={52} />
+        <h2 className="wh2" style={{ fontSize: "clamp(30px, 4vw, 46px)" }}>{t("line1")}<br />{t("line2")}</h2>
+        <OtherTagline text={t("other")} size={26} />
+        <div style={{ paddingTop: 10 }}><Link className="wbtn" href={routes.order}>{t("cta")}</Link></div>
       </div>
     </section>
   );
 }
 
-function CenteredOther({ text }: { text: string }) {
-  return (
-    <div style={{ textAlign: "center" }} className="[&>p]:!text-center">
-      <OtherTagline text={text} size={28} color="var(--on-kohl-2)" />
-    </div>
-  );
-}

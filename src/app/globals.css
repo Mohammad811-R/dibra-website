@@ -12,6 +12,7 @@
   --muted: #544C40;
   --ink-2: #3F3A33;
   --tin-hover: #E3D7C1;
+  --sand: #DCCAA9;
   --kohl-hover: #2B2B30;
   --on-kohl: #DCD3C2;
   --on-kohl-2: #CDBB9C;
@@ -189,16 +190,14 @@ html[dir="rtl"] .c-drawer[open] { animation-name: c-in-rtl; }
 @media (prefers-reduced-motion: reduce) { .faq .faq-mark::after { transition: none; } }
 
 /* Film hero: text beside the vertical brand film on wide screens; on phones the film fills the screen and the text sits over it. */
-.wbtn2.dk { color: var(--juss); border-color: rgba(248,244,236,.55); }
-.wbtn2.dk:hover { color: var(--juss); background: rgba(248,244,236,.08); border-color: var(--juss); }
 .fh-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 80px; align-items: center; min-height: min(calc(100svh - 120px), 860px); }
 .fh-text { display: flex; flex-direction: column; gap: 26px; padding: 72px 0; }
-.fh-film { height: min(calc(100svh - 120px), 860px); max-height: 860px; aspect-ratio: 9 / 16; box-shadow: 0 30px 80px rgba(0,0,0,.45); }
+.fh-film { height: min(calc(100svh - 120px), 860px); max-height: 860px; aspect-ratio: 9 / 16; box-shadow: 0 30px 70px rgba(84,66,40,.28); }
 @media (max-width: 980px) {
   .fh-in { padding: 0 !important; max-width: none !important; }
   .fh-grid { display: block; min-height: 0; position: relative; }
   .fh-film { position: relative; width: 100%; height: calc(100svh - 140px); min-height: 560px; max-height: none; aspect-ratio: auto; box-shadow: none; }
-  .fh-film::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(24,24,27,.05) 30%, rgba(24,24,27,.88) 78%, rgba(24,24,27,.96)); pointer-events: none; }
+  .fh-film::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(220,202,169,0) 30%, rgba(220,202,169,.9) 70%, #DCCAA9 86%); pointer-events: none; }
   .fh-film .film-sound { top: 16px; bottom: auto !important; }
   .fh-text { position: absolute; inset-inline: 0; bottom: 0; z-index: 2; padding: 0 24px 36px; gap: 16px; }
 }
@@ -208,7 +207,17 @@ html[dir="rtl"] .c-drawer[open] { animation-name: c-in-rtl; }
   .fh-text .wps, .fh-text > .f-en-head, .fh-text > .f-ar-head { display: none; }
 }
 
-/* Dark home bands (how it works, name in the collar, closing): light type on sidr or kohl. */
-.on-dark .wl { color: var(--on-kohl-2); }
-.on-dark .wh2, .on-dark .wh3, .on-dark .f-en-head { color: var(--juss); }
-.on-dark .wp, .on-dark .wps { color: var(--on-kohl); }
+
+/* Closing: the father and son walking in the alley, shown head to feet, words on the wall side. */
+.cl { min-height: 860px; }
+.cl-img { position: absolute; inset: 0; }
+.cl-img img { object-position: 50% 74%; }
+.cl::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to left, rgba(236,226,207,.94) 0%, rgba(236,226,207,.86) 30%, rgba(236,226,207,0) 56%); }
+.cl-text { position: absolute; z-index: 1; right: max(48px, calc((100vw - 1120px) / 2)); top: 50%; transform: translateY(-50%); width: min(440px, 36vw); }
+@media (max-width: 980px) {
+  .cl { min-height: 0; }
+  .cl::after { display: none; }
+  .cl-img { position: relative; height: 120vw; max-height: 760px; }
+  .cl-img img { object-position: 50% 78%; }
+  .cl-text { position: static; transform: none; width: auto; padding: 48px 24px 64px; }
+}
