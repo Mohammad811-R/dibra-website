@@ -7,7 +7,7 @@ export function Promises() {
   const t = useTranslations("promises");
   const items = t.raw("items") as { title: string; body: string }[];
   return (
-    <section aria-label={t("label")} style={{ background: "var(--juss)", borderBottom: "1px solid var(--line)" }}>
+    <section aria-label={t("label")} style={{ background: "var(--tin)", borderBottom: "1px solid var(--line)" }}>
       <div className="wc" style={{ paddingTop: 34, paddingBottom: 34 }}>
         <div className="w-g4" style={{ display: "grid", gridTemplateColumns: "repeat(4,minmax(0,1fr))", gap: 32 }}>
           {items.map((it, i) => {
