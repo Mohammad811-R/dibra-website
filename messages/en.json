@@ -106,7 +106,9 @@
     "front": "Front",
     "side": "Side",
     "watch": "Watch how it works",
-    "videoLabel": "The video: how the AI scan works"
+    "videoLabel": "The Dibra film",
+    "soundOn": "Turn sound on",
+    "soundOff": "Turn sound off"
   },
   "family": {
     "eyebrow": "The family book",
