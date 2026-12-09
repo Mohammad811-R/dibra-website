@@ -5,7 +5,7 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { shadeOf, tint, type Shade } from "./photoTint";
 
-export const THOBE_PHOTOS = { f: "/img/thobe/front-v1.webp", s: "/img/thobe/side-v1.webp", b: "/img/thobe/back-v1.webp" } as const;
+export const THOBE_PHOTOS = { f: "/img/thobe/front-v2.webp", s: "/img/thobe/side-v2.webp", b: "/img/thobe/back-v2.webp" } as const;
 type Img = keyof typeof THOBE_PHOTOS;
 const RING: { img: Img; flip: boolean }[] = [{ img: "f", flip: false }, { img: "s", flip: false }, { img: "b", flip: false }, { img: "s", flip: true }];
 const CHIP_AT: Record<Img, number> = { f: 0, s: 1, b: 2 };
@@ -20,23 +20,28 @@ const STEP_PX = 56; // drag distance for one quarter turn
 export default function PhotoThobe({ look, labels: L, rtl, header }: Props) {
   const [at, setAt] = useState(0);
   const [ready, setReady] = useState(false);
+  const [paintedView, setPaintedView] = useState<Img | null>(null);
   const loaded = useRef<Partial<Record<Img, Loaded>>>({});
   const canvases = useRef<Partial<Record<Img, HTMLCanvasElement | null>>>({});
   const drag = useRef<{ x: number; moved: number } | null>(null);
 
-  const paint = useCallback(() => {
-    (Object.keys(THOBE_PHOTOS) as Img[]).forEach((k) => {
-      const d = loaded.current[k];
-      const cv = canvases.current[k];
-      if (!d || !cv) return;
-      if (cv.width !== d.w) { cv.width = d.w; cv.height = d.h; }
-      const ctx = cv.getContext("2d");
-      if (!ctx) return;
-      const out = ctx.createImageData(d.w, d.h);
-      tint(d.px, d.shade, out.data, look.base, look.mat);
-      ctx.putImageData(out, 0, 0);
-    });
-  }, [look.base, look.mat]);
+  // Each view is painted (tinted) only when it is on screen, or in idle time just after, so a phone is never blocked.
+  const painted = useRef<Partial<Record<Img, string>>>({});
+  const key = `${look.base}|${look.mat ?? ""}`;
+  const paintView = useCallback((k: Img) => {
+    const d = loaded.current[k];
+    const cv = canvases.current[k];
+    if (!d || !cv || painted.current[k] === key) return;
+    if (cv.width !== d.w) { cv.width = d.w; cv.height = d.h; }
+    const ctx = cv.getContext("2d");
+    if (!ctx) return;
+    const out = ctx.createImageData(d.w, d.h);
+    tint(d.px, d.shade, out.data, look.base, look.mat);
+    ctx.putImageData(out, 0, 0);
+    painted.current[k] = key;
+    setPaintedView(k);
+  }, [key, look.base, look.mat]);
+  const seen = RING[at].img;
 
   // Load the three photos once and read their pixels.
   useEffect(() => {
@@ -66,7 +71,14 @@ export default function PhotoThobe({ look, labels: L, rtl, header }: Props) {
     return () => { live = false; };
   }, []);
 
-  useEffect(() => { if (ready) paint(); }, [ready, paint]);
+  useEffect(() => {
+    if (!ready) return;
+    paintView(seen);
+    const rest = (Object.keys(THOBE_PHOTOS) as Img[]).filter((k) => k !== seen);
+    const idle = (window as unknown as { requestIdleCallback?: (f: () => void) => number }).requestIdleCallback;
+    const t = window.setTimeout(() => rest.forEach((k) => (idle ? idle(() => paintView(k)) : paintView(k))), 250);
+    return () => window.clearTimeout(t);
+  }, [ready, paintView, seen]);
 
   const go = (k: number) => setAt((a) => (a + k + 4) % 4);
   const view = RING[at];
@@ -93,6 +105,9 @@ export default function PhotoThobe({ look, labels: L, rtl, header }: Props) {
       >
         {/* Soft floor shadow under the hem. */}
         <div aria-hidden="true" style={{ position: "absolute", left: "22%", right: "22%", bottom: "5.2%", height: "3%", borderRadius: "50%", background: "radial-gradient(closest-side, rgba(60,44,28,.28), rgba(60,44,28,0))" }} />
+        {/* The plain photo shows at once (fast first paint); the tinted canvas fades in over it. */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={THOBE_PHOTOS[view.img]} alt="" aria-hidden="true" fetchPriority="high" decoding="async" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "contain", transform: view.flip ? "scaleX(-1)" : "none", opacity: paintedView === view.img && ready ? 0 : 1, transition: "opacity .28s ease" }} />
         {(Object.keys(THOBE_PHOTOS) as Img[]).map((k) => (
           <canvas
             key={k}

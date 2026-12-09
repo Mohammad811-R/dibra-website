@@ -5,6 +5,7 @@ import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { IBM_Plex_Sans_Arabic, Jost, Libre_Caslon_Display, Reem_Kufi } from "next/font/google";
 import { routing } from "@/i18n/routing";
+import { SITE_URL } from "@/lib/site";
 import { WhatsAppFab } from "@/components/site/WhatsAppFab";
 import { CookieBanner } from "@/components/site/CookieBanner";
 import { InstallPrompt } from "@/components/site/InstallPrompt";
@@ -24,7 +25,22 @@ export const viewport = { themeColor: "#ECE2CF" };
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "meta" });
-  return { title: t("title"), description: t("description"), manifest: "/manifest.webmanifest", appleWebApp: { capable: true, title: "Dibra", statusBarStyle: "default" } };
+  return {
+    metadataBase: new URL(SITE_URL),
+    title: t("title"),
+    description: t("description"),
+    manifest: "/manifest.webmanifest",
+    appleWebApp: { capable: true, title: "Dibra", statusBarStyle: "default" },
+    openGraph: {
+      type: "website",
+      siteName: locale === "ar" ? "دِبرة" : "Dibra",
+      title: t("title"),
+      description: t("description"),
+      locale: locale === "ar" ? "ar_SA" : "en_US",
+      images: [{ url: "/og.jpg", width: 1200, height: 630, alt: t("title") }],
+    },
+    twitter: { card: "summary_large_image", title: t("title"), description: t("description"), images: ["/og.jpg"] },
+  };
 }
 
 export default async function LocaleLayout({ children, params }: { children: ReactNode; params: Promise<{ locale: string }> }) {
