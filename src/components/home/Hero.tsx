@@ -33,6 +33,7 @@ export function Hero() {
       <div aria-hidden="true" className="fh-glow" style={{ position: "absolute", inset: -60, backgroundImage: `url(${FILM.poster})`, backgroundSize: "cover", backgroundPosition: "center", filter: "blur(60px) saturate(.6)", opacity: .22 }} />
       <div className="wc fh-in" style={{ position: "relative" }}>
         <div className="fh-grid">
+          <BrandFilm className="fh-film" label={f("videoLabel")} soundOn={f("soundOn")} soundOff={f("soundOff")} />
           <div className="fh-text">
             <h1 className="wh1">{t("line1")}<br />{t("line2")}</h1>
             <OtherTagline text={t("other")} size={30} />
@@ -43,7 +44,6 @@ export function Hero() {
             </div>
             <p className="wps" style={{ paddingTop: 4 }}>{t("facts")}</p>
           </div>
-          <BrandFilm className="fh-film" label={f("videoLabel")} soundOn={f("soundOn")} soundOff={f("soundOff")} />
         </div>
       </div>
       <div style={{ position: "absolute", insetInline: 0, bottom: -1, zIndex: 3 }}>
