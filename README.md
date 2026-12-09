@@ -21,7 +21,7 @@ Deployed on Vercel from `main`: every push redeploys.
 - `src/domain` is plain TypeScript with no React: order states, pricing, details, measure renewal. Tested in `src/domain/order/order.test.ts`.
 - `src/data` holds the catalogue behind small repo interfaces (`ModelsRepo`, `FabricsRepo`). The mock adapters in `src/data/mock` can be swapped for a real backend without touching pages.
 - `src/state/orderStore.ts` keeps the order draft, the bag and placed orders in the browser (Zustand, persisted).
-- The order steps show a live 3D thobe (`src/components/order/Thobe3D.tsx`, WebGL) that follows the cut, the details and the cloth.
+- The order steps show a live 3D thobe that follows the cut, the details and the cloth. `src/components/order/thobeEngine.ts` builds the mesh (sloped shoulders, set-in sleeves, folds from the hips to the hem) and draws it with studio light; `Thobe3D.tsx` is the card around it. To look at it outside the site, render the engine in headless Chrome with SwiftShader (`--use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader`).
 - Brand tokens (colours, type) are CSS variables at the top of `src/app/globals.css`.
 
 ## Pages
