@@ -45,7 +45,7 @@ export const CUTS: Cut[] = [
     },
     fromPrice: 520,
     image: {
-      src: "/img/occ-eid-hd.jpg",
+      src: "/img/occ-eid-v2.jpg",
       position: "50% 10%",
       alt: {
         en: "A father’s hand straightening his young son’s collar on Eid morning",
@@ -94,7 +94,7 @@ export const CUTS: Cut[] = [
     },
     fromPrice: 560,
     image: {
-      src: "/img/occ-barr-hd.jpg",
+      src: "/img/occ-barr-v2.jpg",
       alt: {
         en: "A man in a dark brown winter thobe sitting by a desert campfire with a coffee dallah and cups",
         ar: "رجّال بثوب شتوي بني غامق جالس جنب نار في البر، ومعه دلة قهوة وفناجيل",
