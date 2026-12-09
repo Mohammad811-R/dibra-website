@@ -14,7 +14,7 @@ export function Footer({ cuts }: { cuts: Cut[] }) {
   const on = { padding: "8px 16px", background: "var(--juss)", color: "var(--kohl)", lineHeight: 1.4 };
   const off = { padding: "8px 16px", lineHeight: 1.4 };
   return (
-    <footer className="wfoot" style={{ background: "var(--kohl)" }}>
+    <footer className="wfoot" style={{ background: "var(--mud)" }}>
       <Merlons id="foot" color="var(--tin)" />
       <div className="wc" style={{ paddingTop: 64, paddingBottom: 40 }}>
         <div className="w-g4" style={{ display: "grid", gridTemplateColumns: "1.4fr 1fr 1fr 1fr", gap: 40 }}>
