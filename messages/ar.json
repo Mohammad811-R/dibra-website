@@ -32,7 +32,7 @@
   },
   "hero": {
     "eyebrow": "دار خياطة نجدية",
-    "line1": "تدبّر أمور الكل…",
+    "line1": "تدبّر أمور الكل",
     "line2": "وحنا ندبّر ثوبك",
     "other": "You look after everyone. We look after your thobe.",
     "body": "ثيابنا نفصّلها بنجد، لك ولأبوك ولعيالك.",
@@ -163,7 +163,7 @@
     "imageAlt": "يدين خيّاط تقيس ياقة ثوب أبيض، في إصبعه خاتم عقيق فضة، وعلى الطاولة مسباح أسود"
   },
   "closing": {
-    "line1": "تدبّر أمور الكل…",
+    "line1": "تدبّر أمور الكل",
     "line2": "وحنا ندبّر ثوبك",
     "other": "You look after everyone. We look after your thobe.",
     "cta": "سنّع ثوبك"

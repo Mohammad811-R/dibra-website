@@ -34,7 +34,6 @@ export function Hero() {
       <div className="wc fh-in" style={{ position: "relative" }}>
         <div className="fh-grid">
           <div className="fh-text">
-            <Eyebrow color="var(--on-kohl-2)">{t("eyebrow")}</Eyebrow>
             <h1 className="wh1" style={{ color: "var(--juss)" }}>{t("line1")}<br />{t("line2")}</h1>
             <OtherTagline text={t("other")} size={30} color="var(--on-kohl-2)" />
             <p className="wp" style={{ maxWidth: 520, color: "var(--on-kohl)" }}>{t("body")}</p>

@@ -34,7 +34,7 @@
     "eyebrow": "A Najdi tailoring house",
     "line1": "You look after everyone.",
     "line2": "We look after your thobe.",
-    "other": "تدبّر أمور الكل… وحنا ندبّر ثوبك",
+    "other": "تدبّر أمور الكل وحنا ندبّر ثوبك",
     "body": "Our thobes are tailored in Najd, for you, your father and your sons.",
     "primary": "Tailor your thobe",
     "secondary": "See the six cuts",
@@ -165,7 +165,7 @@
   "closing": {
     "line1": "You look after everyone.",
     "line2": "We look after your thobe.",
-    "other": "تدبّر أمور الكل… وحنا ندبّر ثوبك",
+    "other": "تدبّر أمور الكل وحنا ندبّر ثوبك",
     "cta": "Tailor your thobe"
   },
   "footer": {

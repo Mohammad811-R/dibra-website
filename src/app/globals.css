@@ -201,7 +201,6 @@ html[dir="rtl"] .c-drawer[open] { animation-name: c-in-rtl; }
   .fh-film::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(24,24,27,.05) 30%, rgba(24,24,27,.88) 78%, rgba(24,24,27,.96)); pointer-events: none; }
   .fh-film .film-sound { top: 16px; bottom: auto !important; }
   .fh-text { position: absolute; inset-inline: 0; bottom: 0; z-index: 2; padding: 0 24px 36px; gap: 16px; }
-  .fh-text > div:first-child { display: none !important; }
 }
 @media (max-width: 600px) {
   .fh-text { padding: 0 20px 28px; }
