@@ -269,7 +269,7 @@ export function Closing() {
       <div className="cl-text" style={{ ...col, gap: 22 }}>
         <Mark size={52} />
         <h2 className="wh2" style={{ fontSize: "clamp(30px, 4vw, 46px)" }}>{t("line1")}<br />{t("line2")}</h2>
-        <OtherTagline text={t("other")} size={26} />
+        <OtherTagline text={t("other")} size={26} color="var(--kohl)" />
         <div style={{ paddingTop: 10 }}><Link className="wbtn" href={routes.order}>{t("cta")}</Link></div>
       </div>
     </section>

@@ -212,7 +212,7 @@ html[dir="rtl"] .c-drawer[open] { animation-name: c-in-rtl; }
 .cl { min-height: 860px; }
 .cl-img { position: absolute; inset: 0; }
 .cl-img img { object-position: 50% 74%; }
-.cl::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to left, rgba(236,226,207,.94) 0%, rgba(236,226,207,.86) 30%, rgba(236,226,207,0) 56%); }
+/* no veil: the words sit straight on the photo */
 .cl-text { position: absolute; z-index: 1; right: max(48px, calc((100vw - 1120px) / 2)); top: 50%; transform: translateY(-50%); width: min(440px, 36vw); }
 @media (max-width: 980px) {
   .cl { min-height: 0; }
