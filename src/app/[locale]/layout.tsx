@@ -37,9 +37,9 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
       title: t("title"),
       description: t("description"),
       locale: locale === "ar" ? "ar_SA" : "en_US",
-      images: [{ url: "/og-v3.jpg", width: 1200, height: 630, alt: t("title") }],
+      images: [{ url: "/og-v4.jpg", width: 1200, height: 630, alt: t("title") }],
     },
-    twitter: { card: "summary_large_image", title: t("title"), description: t("description"), images: ["/og-v3.jpg"] },
+    twitter: { card: "summary_large_image", title: t("title"), description: t("description"), images: ["/og-v4.jpg"] },
   };
 }
 
